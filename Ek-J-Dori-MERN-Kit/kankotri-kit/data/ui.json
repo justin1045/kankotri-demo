@@ -1,0 +1,90 @@
+{
+  "story": {
+    "gu": "અમારી વાત",
+    "en": "Our story"
+  },
+  "play": {
+    "gu": "અમારી વાત જુઓ",
+    "en": "Play our story"
+  },
+  "details": {
+    "gu": "લગ્નની વિગતો",
+    "en": "Wedding details"
+  },
+  "events": {
+    "gu": "લગ્ન પ્રસંગો",
+    "en": "Celebrations"
+  },
+  "venue": {
+    "gu": "સ્થળ",
+    "en": "Venue"
+  },
+  "map": {
+    "gu": "રસ્તો જુઓ",
+    "en": "Get directions"
+  },
+  "calendar": {
+    "gu": "કૅલેન્ડરમાં ઉમેરો",
+    "en": "Add to calendar"
+  },
+  "rsvp": {
+    "gu": "હાજરી જણાવો",
+    "en": "RSVP"
+  },
+  "yes": {
+    "gu": "હા, આવીશું",
+    "en": "Attending"
+  },
+  "no": {
+    "gu": "આવી શકીશું નહીં",
+    "en": "Unable to attend"
+  },
+  "name": {
+    "gu": "મહેમાનનું નામ",
+    "en": "Guest name"
+  },
+  "count": {
+    "gu": "કુલ કેટલા મહેમાન આવશે?",
+    "en": "How many guests will attend?"
+  },
+  "save": {
+    "gu": "જવાબ મોકલો",
+    "en": "Send reply"
+  },
+  "saved": {
+    "gu": "તમારો જવાબ મળ્યો છે.",
+    "en": "Your reply has been received."
+  },
+  "edit": {
+    "gu": "જવાબ બદલો",
+    "en": "Edit your reply"
+  },
+  "transcript": {
+    "gu": "વાર્તા વાંચો",
+    "en": "Read the story"
+  },
+  "share": {
+    "gu": "કંકોત્રી શેર કરો",
+    "en": "Share invitation"
+  },
+  "replay": {
+    "gu": "ફરી જુઓ",
+    "en": "Replay"
+  },
+  "offline": {
+    "gu": "જોડાણ તપાસીને ફરી પ્રયાસ કરો.",
+    "en": "Check your connection and try again."
+  },
+  "closed": {
+    "gu": "હાજરી નોંધાવવાની સમયમર્યાદા પૂરી થઈ છે.",
+    "en": "RSVP has closed."
+  },
+  "demo": {
+    "gu": "નમૂનાની કંકોત્રી",
+    "en": "Demo invitation"
+  },
+  "studio": {
+    "gu": "તમારી કંકોત્રી બનાવો",
+    "en": "Create your invitation"
+  }
+}

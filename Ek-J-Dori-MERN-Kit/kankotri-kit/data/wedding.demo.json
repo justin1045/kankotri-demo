@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "slug": "ek-j-dori",
+  "mode": "demo",
+  "defaultLocale": "gu",
+  "locales": [
+    "gu",
+    "en"
+  ],
+  "timeZone": "Asia/Kolkata",
+  "title": {
+    "gu": "એક જ દોરી",
+    "en": "A Single Thread"
+  },
+  "couple": [
+    {
+      "id": "meera",
+      "name": {
+        "gu": "મીરા શાહ",
+        "en": "Meera Shah"
+      },
+      "father": {
+        "gu": "હિતેશ શાહ",
+        "en": "Hitesh Shah"
+      },
+      "mother": {
+        "gu": "ફાલ્ગુની શાહ",
+        "en": "Falguni Shah"
+      }
+    },
+    {
+      "id": "aarav",
+      "name": {
+        "gu": "આરવ પટેલ",
+        "en": "Aarav Patel"
+      },
+      "father": {
+        "gu": "નિરવ પટેલ",
+        "en": "Nirav Patel"
+      },
+      "mother": {
+        "gu": "હેતલ પટેલ",
+        "en": "Hetal Patel"
+      }
+    }
+  ],
+  "hosts": {
+    "gu": "શાહ પરિવાર અને પટેલ પરિવાર",
+    "en": "The Shah and Patel families"
+  },
+  "tradition": {
+    "profile": "family-selected Gujarati Hindu demo",
+    "invocation": {
+      "gu": "શ્રી ગણેશાય નમઃ",
+      "en": "With the blessings of Shri Ganesh"
+    },
+    "tithi": null,
+    "muhuratEventId": "hasta-melap",
+    "hostOrder": [
+      "meera",
+      "aarav"
+    ],
+    "honorifics": null
+  },
+  "invitation": {
+    "heading": {
+      "gu": "સ્નેહભર્યું નિમંત્રણ",
+      "en": "An invitation from our families"
+    },
+    "body": {
+      "gu": "અમારાં સંતાનો મીરા અને આરવના લગ્ન પ્રસંગે આપ સહપરિવાર પધારી નવદંપતીને આશીર્વાદ આપશો.",
+      "en": "We invite you and your family to celebrate Meera and Aarav’s wedding and bless them as they begin their life together."
+    },
+    "tahuko": {
+      "gu": "અગાશીએ મળી નજર, દોરીએ બાંધ્યો નાતો.\nઅમારા આંગણે પધારજો, સાથે ઉજવીએ આ અવસર.",
+      "en": "Their eyes met across two rooftops. A kite string brought them together.\nCome celebrate with us in our courtyard."
+    },
+    "closing": {
+      "gu": "આપની આતુરતાથી રાહ જોઈશું.",
+      "en": "We look forward to welcoming you."
+    }
+  },
+  "venues": [
+    {
+      "id": "aangan-wadi",
+      "name": {
+        "gu": "આંગણ વાડી",
+        "en": "Aangan Wadi"
+      },
+      "city": {
+        "gu": "સુરત",
+        "en": "Surat"
+      },
+      "address": null,
+      "mapUrl": null,
+      "verifiedPin": false,
+      "arrivalNote": {
+        "gu": "આ ડેમોમાં સ્થળ કાલ્પનિક છે.",
+        "en": "This demo uses a fictional venue."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "mehendi",
+      "title": {
+        "gu": "મહેંદી",
+        "en": "Mehendi"
+      },
+      "start": "2027-02-19T16:00:00+05:30",
+      "end": "2027-02-19T17:30:00+05:30",
+      "venueId": "aangan-wadi",
+      "guestNote": {
+        "gu": "મહેંદીના રંગ સાથે ઉજવણીની શરૂઆત કરીએ.",
+        "en": "Join us for henna and an afternoon with the families."
+      },
+      "visibility": "public",
+      "rsvp": true,
+      "calendar": true
+    },
+    {
+      "id": "sangeet",
+      "title": {
+        "gu": "સંગીત સંધ્યા",
+        "en": "Sangeet evening"
+      },
+      "start": "2027-02-19T19:00:00+05:30",
+      "end": "2027-02-19T21:30:00+05:30",
+      "venueId": "aangan-wadi",
+      "guestNote": {
+        "gu": "પરિવારનાં ગીતો પછી સાથે ગરબા રમીશું.",
+        "en": "Family performances followed by a round of garba."
+      },
+      "visibility": "public",
+      "rsvp": true,
+      "calendar": true
+    },
+    {
+      "id": "jaan",
+      "title": {
+        "gu": "જાનનું આગમન",
+        "en": "Arrival of the wedding procession"
+      },
+      "start": "2027-02-20T10:15:00+05:30",
+      "end": "2027-02-20T10:45:00+05:30",
+      "venueId": "aangan-wadi",
+      "guestNote": {
+        "gu": "જાનના સ્વાગત માટે મુખ્ય પ્રવેશદ્વારે મળીએ.",
+        "en": "Meet the families at the main entrance to welcome the procession."
+      },
+      "visibility": "public",
+      "rsvp": false,
+      "calendar": true
+    },
+    {
+      "id": "hasta-melap",
+      "title": {
+        "gu": "હસ્તમેળાપ",
+        "en": "Wedding ceremony"
+      },
+      "start": "2027-02-20T11:00:00+05:30",
+      "end": "2027-02-20T12:15:00+05:30",
+      "venueId": "aangan-wadi",
+      "guestNote": {
+        "gu": "અગિયાર વાગ્યે હસ્તમેળાપ છે. કૃપા કરીને દસ મિનિટ વહેલા મંડપમાં બિરાજશો.",
+        "en": "The joining of hands is at 11:00 AM. Please take your seat ten minutes beforehand."
+      },
+      "visibility": "public",
+      "rsvp": true,
+      "calendar": true
+    },
+    {
+      "id": "meal",
+      "title": {
+        "gu": "લગ્નભોજન",
+        "en": "Wedding lunch"
+      },
+      "start": "2027-02-20T12:30:00+05:30",
+      "end": "2027-02-20T14:00:00+05:30",
+      "venueId": "aangan-wadi",
+      "guestNote": {
+        "gu": "લગ્નવિધિ પછી સાથે ભોજન લઈશું.",
+        "en": "Join us for lunch after the ceremony."
+      },
+      "visibility": "public",
+      "rsvp": true,
+      "calendar": true
+    }
+  ],
+  "rsvp": {
+    "deadline": "2027-02-12T23:59:59+05:30",
+    "demoMaxParty": 4,
+    "allowEdits": true,
+    "mealChoices": [],
+    "demoHelp": {
+      "gu": "ડેમો અજમાવવા કાલ્પનિક નામ વાપરો.",
+      "en": "Try the demo with a fictional name."
+    }
+  },
+  "publicContact": null,
+  "media": {
+    "baseUrl": "/media/ek-j-dori/",
+    "video": "story.mp4",
+    "poster": "rooftop-poster.webp",
+    "share": "share-card.jpg",
+    "portraits": [
+      "meera.webp",
+      "aarav.webp"
+    ],
+    "mandap": "mandap.webp",
+    "chapters": "chapters.en.vtt",
+    "descriptiveCaptions": {
+      "gu": "story.gu.vtt",
+      "en": "story.en.vtt"
+    }
+  },
+  "share": {
+    "title": {
+      "gu": "મીરા અને આરવની કંકોત્રી",
+      "en": "Meera & Aarav’s wedding invitation"
+    },
+    "message": {
+      "gu": "મીરા અને આરવના લગ્નમાં આપ સહપરિવાર પધારશો. ૨૦ ફેબ્રુઆરી ૨૦૨૭, સુરત.",
+      "en": "Join us for Meera and Aarav’s wedding on 20 February 2027 in Surat."
+    }
+  },
+  "sales": {
+    "caseStudyPath": "/studio/ek-j-dori",
+    "displayOnInvitation": "demo-footer-only",
+    "realInquiryRecipient": null
+  },
+  "sourceStatus": "All personal, programme and venue details are fictional demo content. Film-locked facts are documented in story.json."
+}

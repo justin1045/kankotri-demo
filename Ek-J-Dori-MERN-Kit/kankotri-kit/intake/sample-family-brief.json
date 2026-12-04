@@ -1,0 +1,156 @@
+{
+  "format": "kankotri-family-brief",
+  "version": 1,
+  "family": {
+    "coupleGu": "મીરા શાહ | આરવ પટેલ",
+    "coupleEn": "Meera Shah | Aarav Patel",
+    "parentsGu": "મીરા: ફાલ્ગુની શાહ અને હિતેશ શાહ\nઆરવ: હેતલ પટેલ અને નિરવ પટેલ",
+    "parentsEn": "Meera: Falguni and Hitesh Shah\nAarav: Hetal and Nirav Patel",
+    "hostsGu": "શાહ પરિવાર અને પટેલ પરિવાર",
+    "hostsEn": "The Shah and Patel families",
+    "honorifics": "",
+    "invocation": "શ્રી ગણેશાય નમઃ",
+    "invitationGu": "અમારાં સંતાનો મીરા અને આરવના લગ્ન પ્રસંગે આપ સહપરિવાર પધારી નવદંપતીને આશીર્વાદ આપશો.\nઅગાશીએ મળી નજર, દોરીએ બાંધ્યો નાતો.\nઅમારા આંગણે પધારજો, સાથે ઉજવીએ આ અવસર.",
+    "invitationEn": "We invite you and your family to celebrate Meera and Aarav’s wedding and bless them as they begin their life together.\nTheir eyes met across two rooftops. A kite string brought them together.\nCome celebrate with us in our courtyard.",
+    "languages": "Gujarati first; English available",
+    "customs": "Fictional Gujarati Hindu family. Publish only the five listed events.",
+    "tithi": "",
+    "muhurat": "Demo time: 20 February 2027 at 11:00 AM in Surat, India; not a calculated auspicious time.",
+    "reviewer": "Demo coordinator"
+  },
+  "story": {
+    "place": "Surat, 14 January 2024, on neighbouring terraces during Uttarayan.",
+    "memory": "Meera's kite string crossed Aarav's.",
+    "dialogueGu": "મીરા: મારી દોરી તો છોડો!\nઆરવ: પહેલાં તમારું નામ તો કહો!",
+    "translation": "Let go of my string! / Only if you tell me your name.",
+    "turn": "Three Uttarayans pass; the two meet under their wedding canopy.",
+    "reveal": "The string becomes the marigold garland.",
+    "tone": "",
+    "filmLocked": "Meera Shah & Aarav Patel / 20 February 2027 / 11:00 AM / Aangan Wadi, Surat"
+  },
+  "events": [
+    {
+      "nameGu": "મહેંદી",
+      "nameEn": "Mehendi",
+      "venueId": "aangan-wadi",
+      "start": "2027-02-19T16:00",
+      "end": "2027-02-19T17:30",
+      "assembly": "",
+      "visibility": "All invited guests",
+      "rsvp": "Yes",
+      "noteGu": "મહેંદીના રંગ સાથે ઉજવણીની શરૂઆત કરીએ.",
+      "noteEn": "Join us for henna and an afternoon with the families."
+    },
+    {
+      "nameGu": "સંગીત સંધ્યા",
+      "nameEn": "Sangeet evening",
+      "venueId": "aangan-wadi",
+      "start": "2027-02-19T19:00",
+      "end": "2027-02-19T21:30",
+      "assembly": "",
+      "visibility": "All invited guests",
+      "rsvp": "Yes",
+      "noteGu": "પરિવારનાં ગીતો પછી સાથે ગરબા રમીશું.",
+      "noteEn": "Family performances followed by a round of garba."
+    },
+    {
+      "nameGu": "જાનનું આગમન",
+      "nameEn": "Arrival of the wedding procession",
+      "venueId": "aangan-wadi",
+      "start": "2027-02-20T10:15",
+      "end": "2027-02-20T10:45",
+      "assembly": "",
+      "visibility": "All invited guests",
+      "rsvp": "No",
+      "noteGu": "જાનના સ્વાગત માટે મુખ્ય પ્રવેશદ્વારે મળીએ.",
+      "noteEn": "Meet the families at the main entrance to welcome the procession."
+    },
+    {
+      "nameGu": "હસ્તમેળાપ",
+      "nameEn": "Wedding ceremony",
+      "venueId": "aangan-wadi",
+      "start": "2027-02-20T11:00",
+      "end": "2027-02-20T12:15",
+      "assembly": "",
+      "visibility": "All invited guests",
+      "rsvp": "Yes",
+      "noteGu": "અગિયાર વાગ્યે હસ્તમેળાપ છે. કૃપા કરીને દસ મિનિટ વહેલા મંડપમાં બિરાજશો.",
+      "noteEn": "The joining of hands is at 11:00 AM. Please take your seat ten minutes beforehand."
+    },
+    {
+      "nameGu": "લગ્નભોજન",
+      "nameEn": "Wedding lunch",
+      "venueId": "aangan-wadi",
+      "start": "2027-02-20T12:30",
+      "end": "2027-02-20T14:00",
+      "assembly": "",
+      "visibility": "All invited guests",
+      "rsvp": "Yes",
+      "noteGu": "લગ્નવિધિ પછી સાથે ભોજન લઈશું.",
+      "noteEn": "Join us for lunch after the ceremony."
+    }
+  ],
+  "venues": [
+    {
+      "id": "aangan-wadi",
+      "nameGu": "આંગણ વાડી",
+      "nameEn": "Aangan Wadi",
+      "addressGu": "",
+      "addressEn": "",
+      "mapUrl": "",
+      "landmark": "Fictional venue in Surat. No verified pin.",
+      "parking": "",
+      "pinChecked": "Unverified"
+    }
+  ],
+  "reply": {
+    "deadline": "2027-02-12T23:59",
+    "zone": "Asia/Kolkata",
+    "groupRules": "All five programme entries in this demo are public; four accept RSVP.",
+    "party": "Up to four per demo household per event.",
+    "food": "",
+    "contact": "",
+    "access": "",
+    "calendar": "Any public demo event.",
+    "rsvpOwner": "",
+    "photoUse": ""
+  },
+  "media": [
+    {
+      "file": "story.mp4",
+      "role": "Story film",
+      "credit": "Original demo film with synthetic characters and an original instrumental score.",
+      "use": "Private invite and public demo",
+      "alt": "",
+      "crop": "",
+      "permission": ""
+    },
+    {
+      "file": "meera.webp",
+      "role": "Portrait A",
+      "credit": "",
+      "use": "Private invite and public demo",
+      "alt": "Meera with a kite spool.",
+      "crop": "",
+      "permission": ""
+    },
+    {
+      "file": "aarav.webp",
+      "role": "Portrait B",
+      "credit": "",
+      "use": "Private invite and public demo",
+      "alt": "Aarav across the terrace.",
+      "crop": "",
+      "permission": ""
+    }
+  ],
+  "signoff": {
+    "language": "",
+    "schedule": "",
+    "pin": "",
+    "film": "",
+    "rights": "",
+    "decision": "Draft",
+    "notes": "Fictional example for trying the form. All real-client approvals are supplied by that family."
+  }
+}

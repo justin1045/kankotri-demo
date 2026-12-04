@@ -1,0 +1,24 @@
+{
+  "appliesTo": "story.mp4",
+  "reason": "These fields appear on the film end card. A changed value needs a corresponding media review.",
+  "couple": [
+    {
+      "gu": "મીરા શાહ",
+      "en": "Meera Shah"
+    },
+    {
+      "gu": "આરવ પટેલ",
+      "en": "Aarav Patel"
+    }
+  ],
+  "ceremonyId": "hasta-melap",
+  "ceremonyStart": "2027-02-20T11:00:00+05:30",
+  "venue": {
+    "gu": "આંગણ વાડી",
+    "en": "Aangan Wadi"
+  },
+  "city": {
+    "gu": "સુરત",
+    "en": "Surat"
+  }
+}

@@ -1,0 +1,30 @@
+/* Ek J Dori • import as project tokens. Foreground/background pairs below. */
+:root {
+  --ink: #17212B;
+  --paper: #FFF5E3;
+  --paper-raised: #F9ECD5;
+  --gold-light: #FFD186;
+  --teal: #154F52;
+  --teal-hover: #103D40;
+  --coral: #AF492F;
+  --muted-on-paper: #515754;
+  --rule: #DDCFB9;
+  --gu-display: "Noto Serif Gujarati", "Nirmala UI", serif;
+  --gu-body: "Noto Sans Gujarati", "Nirmala UI", sans-serif;
+  --en-display: Georgia, "Times New Roman", serif;
+  --en-body: system-ui, sans-serif;
+  --hero-size: clamp(2.3rem, 6vw, 5rem);
+  --body-size: 1.0625rem;
+  --gu-leading: 1.65;
+  --inset: clamp(1rem, 4vw, 3.25rem);
+  --content-width: 72rem;
+  --radius-control: 0.7rem;
+  --focus-ring: 3px solid #A44218;
+  --enter-ease: cubic-bezier(.22,.68,.16,1);
+  --enter-duration: 280ms;
+  color-scheme: light;
+}
+:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --enter-duration: 0ms; }
+}

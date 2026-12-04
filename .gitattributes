@@ -1,0 +1,2 @@
+# The kit verifies the exact bytes of the supplied caption and chapter files.
+*.vtt -text

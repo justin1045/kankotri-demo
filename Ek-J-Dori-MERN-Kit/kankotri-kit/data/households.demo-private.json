@@ -1,0 +1,28 @@
+{
+  "purpose": "Private synthetic example for a host-side household importer. Do not expose in the public API or frontend. For real imports generate high-entropy invitation secrets on the server.",
+  "weddingSlug": "ek-j-dori",
+  "households": [
+    {
+      "householdKey": "demo-household-a",
+      "displayName": "Demo family A",
+      "maxParty": 4,
+      "allowedEventIds": [
+        "mehendi",
+        "sangeet",
+        "jaan",
+        "hasta-melap",
+        "meal"
+      ]
+    },
+    {
+      "householdKey": "demo-household-b",
+      "displayName": "Demo family B",
+      "maxParty": 2,
+      "allowedEventIds": [
+        "jaan",
+        "hasta-melap",
+        "meal"
+      ]
+    }
+  ]
+}

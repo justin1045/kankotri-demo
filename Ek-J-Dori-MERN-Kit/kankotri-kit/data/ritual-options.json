@@ -1,0 +1,158 @@
+{
+  "purpose": "Editorial options for the family interview. Only events explicitly scheduled in wedding.demo.json appear to guests. Apply each household’s tradition and spelling.",
+  "options": [
+    {
+      "id": "ganesh",
+      "title": {
+        "gu": "ગણેશ સ્થાપના",
+        "en": "Ganesh Sthapana"
+      },
+      "meaning": "Opening worship",
+      "ask": "Ask whether to print the invocation and who attends the puja."
+    },
+    {
+      "id": "mandap",
+      "title": {
+        "gu": "મંડપ મુહૂર્ત",
+        "en": "Mandap muhurat"
+      },
+      "meaning": "Auspicious beginning of preparations for the mandap",
+      "ask": "Use the household’s spelling and the officiant’s time."
+    },
+    {
+      "id": "grah",
+      "title": {
+        "gu": "ગ્રહશાંતિ",
+        "en": "Grah shanti"
+      },
+      "meaning": "Prayer for peace and auspicious beginnings",
+      "ask": "Usually list the inviting household and home venue only for invited guests."
+    },
+    {
+      "id": "pithi",
+      "title": {
+        "gu": "પીઠી",
+        "en": "Pithi"
+      },
+      "meaning": "Family turmeric ceremony",
+      "ask": "Record separate gatherings if each side hosts at its own home."
+    },
+    {
+      "id": "mosalu",
+      "title": {
+        "gu": "મોસાળું / મામેરું",
+        "en": "Mosalu / Mameru"
+      },
+      "meaning": "A gathering associated with the maternal family and gifts",
+      "ask": "Use the family’s preferred term, hosts and guest list."
+    },
+    {
+      "id": "mehendi",
+      "title": {
+        "gu": "મહેંદી",
+        "en": "Mehendi"
+      },
+      "meaning": "Henna gathering",
+      "ask": "Ask whether this is open to everyone receiving the link."
+    },
+    {
+      "id": "sangeet",
+      "title": {
+        "gu": "સંગીત સંધ્યા",
+        "en": "Sangeet evening"
+      },
+      "meaning": "Music and family performances",
+      "ask": "Ask whether garba and dinner are included."
+    },
+    {
+      "id": "garba",
+      "title": {
+        "gu": "ગરબા",
+        "en": "Garba"
+      },
+      "meaning": "A dance gathering",
+      "ask": "List as its own event only if the hosts schedule one."
+    },
+    {
+      "id": "jaan",
+      "title": {
+        "gu": "જાનનું આગમન",
+        "en": "Jaan arrival"
+      },
+      "meaning": "Welcome of the wedding procession",
+      "ask": "Distinguish departure point and time from arrival at the venue."
+    },
+    {
+      "id": "ponkh",
+      "title": {
+        "gu": "પોંખણું",
+        "en": "Ponkhanu"
+      },
+      "meaning": "Ceremonial welcome for the groom",
+      "ask": "Ask whether guests should assemble at the entrance."
+    },
+    {
+      "id": "hasta-melap",
+      "title": {
+        "gu": "હસ્તમેળાપ",
+        "en": "Hasta melap"
+      },
+      "meaning": "Joining of hands during the ceremony",
+      "ask": "Use the officiant-approved clock time. Write a separate guest arrival instruction."
+    },
+    {
+      "id": "fera",
+      "title": {
+        "gu": "મંગળફેરા",
+        "en": "Mangal fera"
+      },
+      "meaning": "Rounds around the sacred fire",
+      "ask": "Only publish a count if the family’s officiant gives one."
+    },
+    {
+      "id": "seven",
+      "title": {
+        "gu": "સપ્તપદી",
+        "en": "Saptapadi"
+      },
+      "meaning": "Seven steps taken as part of the ceremony",
+      "ask": "Can be an explanatory note within the ceremony rather than a timed public event."
+    },
+    {
+      "id": "kansar",
+      "title": {
+        "gu": "કંસાર",
+        "en": "Kansar"
+      },
+      "meaning": "Sharing a ceremonial sweet",
+      "ask": "Confirm the family’s practice and whether it belongs in guest copy."
+    },
+    {
+      "id": "meal",
+      "title": {
+        "gu": "લગ્નભોજન",
+        "en": "Wedding meal"
+      },
+      "meaning": "Meal hosted by the families",
+      "ask": "Use the meal start, service window, venue and RSVP headcount."
+    },
+    {
+      "id": "vidaai",
+      "title": {
+        "gu": "વિદાય",
+        "en": "Vidaai"
+      },
+      "meaning": "Farewell",
+      "ask": "Include only if the family wants to share the moment."
+    },
+    {
+      "id": "reception",
+      "title": {
+        "gu": "સ્નેહમિલન",
+        "en": "Reception"
+      },
+      "meaning": "A hosted gathering to greet the couple",
+      "ask": "Confirm the family’s preferred name, invitations and venue."
+    }
+  ]
+}

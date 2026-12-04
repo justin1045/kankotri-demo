@@ -1,0 +1,78 @@
+{
+  "video": "story.mp4",
+  "durationSeconds": 31,
+  "audio": "instrumental score; speech appears as on-screen writing",
+  "bakedIn": [
+    "names",
+    "Gujarati dialogue and English subtitles",
+    "Uttarayan 2024",
+    "20 February 2027",
+    "11:00 AM",
+    "Aangan Wadi, Surat"
+  ],
+  "cues": [
+    {
+      "id": "opening",
+      "from": 0,
+      "to": 4.02,
+      "description": {
+        "gu": "સુરતની અગાશીઓ પર બે પતંગ ચગે છે. ઉત્તરાયણ, ૨૦૨૪. [વાદ્યસંગીત]",
+        "en": "Two kites rise above Surat. Uttarayan, 2024. [Instrumental music]"
+      }
+    },
+    {
+      "id": "crossing",
+      "from": 4.02,
+      "to": 8.02,
+      "description": {
+        "gu": "બે અગાશી. એક આકાશ. પતંગની દોરીઓ એકબીજાને છેદે છે.",
+        "en": "Two rooftops. One sky. The kite strings cross."
+      }
+    },
+    {
+      "id": "meera",
+      "from": 8.02,
+      "to": 11.7,
+      "description": {
+        "gu": "મીરા સ્મિત સાથે કહે છે, “મારી દોરી તો છોડો!”",
+        "en": "Meera smiles. On-screen dialogue: “Let go of my string!”"
+      }
+    },
+    {
+      "id": "aarav",
+      "from": 11.7,
+      "to": 16.65,
+      "description": {
+        "gu": "આરવ કહે છે, “પહેલાં તમારું નામ તો કહો!”",
+        "en": "Aarav replies in text: “Only if you tell me your name.”"
+      }
+    },
+    {
+      "id": "thread",
+      "from": 16.65,
+      "to": 18.55,
+      "description": {
+        "gu": "દોરીનો વળાંક ગલગોટાના તોરણમાં ફેરવાય છે.",
+        "en": "The curve of a kite string becomes a marigold garland."
+      }
+    },
+    {
+      "id": "mandap",
+      "from": 18.55,
+      "to": 21.9,
+      "description": {
+        "gu": "ત્રણ ઉત્તરાયણ પછી… મીરા અને આરવ મંડપમાં સાથે ઊભાં છે.",
+        "en": "Three Uttarayans later, Meera and Aarav stand beneath the mandap."
+      }
+    },
+    {
+      "id": "invite",
+      "from": 21.9,
+      "to": 31,
+      "description": {
+        "gu": "મીરા શાહ અને આરવ પટેલ. ૨૦ ફેબ્રુઆરી ૨૦૨૭, સવારે ૧૧ વાગ્યે. આંગણ વાડી, સુરત. [સંગીત ધીમું પડે છે]",
+        "en": "Meera Shah and Aarav Patel. 20 February 2027, 11:00 AM. Aangan Wadi, Surat. [Music fades]"
+      }
+    }
+  ]
+}

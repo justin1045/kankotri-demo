@@ -1,0 +1,88 @@
+{
+  "source": "Original demo imagery, AI-generated fictional portraits and illustrations, original instrumental score. Captions and the share-card graphics were prepared for this film. For client media, record the supplied files and permissions in the intake.",
+  "files": [
+    {
+      "file": "aarav.webp",
+      "bytes": 143392,
+      "sha256": "da3e7f7b517a83f89a841b6b703af5760268efa4c98adef5e0a44b631dc671aa",
+      "role": "Fictional portrait",
+      "description": "Aarav leaning on the neighbouring terrace wall.",
+      "dimensions": [
+        840,
+        1260
+      ]
+    },
+    {
+      "file": "chapters.en.vtt",
+      "bytes": 200,
+      "sha256": "7680c5f4d000d827f493d2da8052f96546619be2eeffe6c2f58651fcb90f427f",
+      "role": "Timed text",
+      "description": "UTF-8 WebVTT, aligned to the supplied 31-second film."
+    },
+    {
+      "file": "mandap.webp",
+      "bytes": 139316,
+      "sha256": "8a9d5710a2155aeb400f4a5164a4ba05c6d952dca44da571da6f35d9bff8d7bd",
+      "role": "Wedding illustration",
+      "description": "Meera and Aarav beneath a marigold canopy.",
+      "dimensions": [
+        510,
+        1024
+      ]
+    },
+    {
+      "file": "meera.webp",
+      "bytes": 111276,
+      "sha256": "2bc1bfaddbd16f4069fbf1d1568e90cbcd86553637f7035eaef47cd270b8248d",
+      "role": "Fictional portrait",
+      "description": "Meera holding a kite spool on a Surat terrace.",
+      "dimensions": [
+        840,
+        1260
+      ]
+    },
+    {
+      "file": "rooftop-poster.webp",
+      "bytes": 98782,
+      "sha256": "0bed2b8ff3db22b0f4ef6b82c4dd4903228842e34a15c22973ee7b21a63c2714",
+      "role": "Clean first-paint poster",
+      "description": "Two kites above neighbouring rooftops at sunset.",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    {
+      "file": "share-card.jpg",
+      "bytes": 102378,
+      "sha256": "2b44feb486455d7e7f3a3e507592eec4dd04c0d758aa8967ee4b72be5035f23a",
+      "role": "Public social preview",
+      "description": "Meera and Aarav, 20 February 2027, Surat.",
+      "dimensions": [
+        1200,
+        630
+      ]
+    },
+    {
+      "file": "story.en.vtt",
+      "bytes": 683,
+      "sha256": "f53daf501aa5ddd95aa16e14da2b6cb488bd6ef97cda2e9d8a3f20aae06a84c0",
+      "role": "Timed text",
+      "description": "UTF-8 WebVTT, aligned to the supplied 31-second film."
+    },
+    {
+      "file": "story.gu.vtt",
+      "bytes": 1223,
+      "sha256": "dd73e1edbb849aea600dabbbeeb56446a31203c630b9ed616f0105a32e00dd5a",
+      "role": "Timed text",
+      "description": "UTF-8 WebVTT, aligned to the supplied 31-second film."
+    },
+    {
+      "file": "story.mp4",
+      "bytes": 5773202,
+      "sha256": "991cc9e6070f44247232312b66180df5091e58bcbc23875b659e80e0d44276f2",
+      "role": "H.264 / AAC, 720 x 1280, 24 fps, 31.00 s",
+      "description": "Approved demo source from the portrait cut; use only one copy in the build."
+    }
+  ]
+}
