@@ -26,7 +26,7 @@ function Programme({w,lang,t}) {
       const ceremony=e.id===w.tradition.muhuratEventId;
       return <li key={e.id} className={ceremony?'ceremony-event':''}>
         <div className="event-top"><div><span className="event-time">{clock(w,e.start,lang)} – {clock(w,e.end,lang)}</span><h4>{e.title[lang]}</h4></div>
-        {e.calendar && <a className="calendar-link" download={e.id+'.ics'} href={'/api/weddings/'+w.slug+'/events/'+e.id+'/calendar.ics?lang='+lang} aria-label={t.calendar+' · '+e.title[lang]} title={t.calendar}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 2.5v5m9-5v5M3.5 10h17M12 12v6m-3-3h6"/></svg></a>}</div>
+        {e.calendar && <a className="calendar-link" download={e.id+'.ics'} href={e.calendarFiles?.[lang] ?? '/api/weddings/'+w.slug+'/events/'+e.id+'/calendar.ics?lang='+lang} aria-label={t.calendar+' · '+e.title[lang]} title={t.calendar}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 2.5v5m9-5v5M3.5 10h17M12 12v6m-3-3h6"/></svg></a>}</div>
         <p>{e.guestNote?.[lang]}</p>{v && w.venues.length>1 && <a href="#venue">{v.name[lang]}</a>}
       </li>;
     })}</ol></div>)}</div></section>;
@@ -57,7 +57,7 @@ function Wedding({w,story,t,lang,openReply}) {
           <div className="thread-divider" aria-hidden="true"><svg viewBox="0 0 220 23"><path d="M1 17C52 21 67 4 105 12c41 10 72 1 114-7" fill="none" stroke="currentColor"/><path d="m109 9 4 4-4 4-4-4z" fill="currentColor"/></svg></div>
           {ceremony && <div className="ceremony-summary"><p className="eyebrow">{t.ceremony}</p><p className="ceremony-date">{format(w,ceremony.start,lang,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><p>{clock(w,ceremony.start,lang)}{venue && <> <span className="dot">·</span> <a href="#venue">{venue.name[lang]}, {venue.city[lang]}</a></>}</p></div>}
           {w.tradition.tithi?.[lang] && <p>{w.tradition.tithi[lang]}</p>}
-          <div className="letter-actions"><button className="btn" onClick={openReply}>{t.rsvp}</button><a className="text-link" href="#programme">{t.events}</a></div>
+          <div className="letter-actions">{openReply && <button className="btn" onClick={openReply}>{t.rsvp}</button>}<a className={openReply?'text-link':'btn'} href="#programme">{t.events}</a></div>
         </div>
       </section></div>
     <section className="family-band"><div className="page-width family-columns"><div><p className="eyebrow">{t.family}</p><h2>{w.invitation.heading?.[lang] || t.invitation}</h2><p>{w.invitation.body[lang]}</p></div><div>{w.invitation.tahuko?.[lang] && <blockquote>{w.invitation.tahuko[lang]}</blockquote>}
@@ -67,13 +67,13 @@ function Wedding({w,story,t,lang,openReply}) {
     <div className="venue-copy"><p className="eyebrow">{t.venue}</p>{w.venues.map(v=><div key={v.id}><h2>{v.name[lang]}</h2><p className="venue-city">{v.city[lang]}</p>{v.address?.[lang] && <p>{v.address[lang]}</p>}{v.arrivalNote?.[lang] && <p>{v.arrivalNote[lang]}</p>}{v.verifiedPin && v.mapUrl?<a className="btn-secondary" target="_blank" rel="noreferrer" href={v.mapUrl}>{t.map}</a>:<p className="small">{t.directionsPending}</p>}</div>)}
     {w.publicContact && <p>{w.publicContact.label?.[lang]} · {w.publicContact.value}</p>}
     </div></section>
-    <div className="closing page-width"><div><p>{w.invitation.closing?.[lang]}</p><span>{w.hosts[lang]}</span></div><div className="closing-actions"><button className="btn" onClick={openReply}>{t.rsvp}</button><button className="btn-secondary" onClick={share}>{t.share}</button></div>
+    <div className="closing page-width"><div><p>{w.invitation.closing?.[lang]}</p><span>{w.hosts[lang]}</span></div><div className="closing-actions">{openReply && <button className="btn" onClick={openReply}>{t.rsvp}</button>}<button className={openReply?'btn-secondary':'btn'} onClick={share}>{t.share}</button></div>
     {shareState==='copied' && <p role="status">{t.copyDone}</p>}{shareState==='manual' && <label>{t.copyManual}<input readOnly value={shareUrl} onFocus={e=>e.target.select()}/></label>}</div>
     {w.studioPath && <footer className="site-footer page-width"><span>{t.fictional}</span><a href={w.studioPath}>{t.studio}</a></footer>}
   </main>;
 }
 
-export default function App({initialWedding:w,story,inquiryMode,route,loading,initError,onRetry,authenticated}) {
+export default function App({initialWedding:w,story,inquiryMode,route,loading,initError,onRetry,authenticated,staticDemo=false}) {
   const [lang,setLang]=useState(()=>{try{return sessionStorage.getItem('ejd-language') || w?.defaultLocale || 'gu';}catch{return 'gu';}});
   const [rsvpOpen,setRsvpOpen]=useState(false),[offline,setOffline]=useState(!navigator.onLine);
   const t=labels(lang);
@@ -84,10 +84,10 @@ export default function App({initialWedding:w,story,inquiryMode,route,loading,in
     <header className="masthead"><div className="page-width mast-inner"><a className="wordmark" href={studio?'/studio/'+w?.slug:'#main'}><Kite className="brand-kite"/><span>{studio?t.studioName:w?.title[lang] || t.invitation}<small>{studio?w?.title[lang]:w?.hosts[lang]}</small></span></a>
       {w && !studio && <nav className="desktop-nav"><a href="#story">{t.story}</a><a href="#programme">{t.events}</a><a href="#venue">{t.venue}</a></nav>}
       <div className="language" role="group" aria-label={t.language}>{[['gu','ગુજરાતી'],['en','English']].map(([l,label])=><button key={l} lang={l} aria-pressed={lang===l} onClick={()=>setLang(l)}>{label}</button>)}</div>
-      {w && !studio && <button className="mast-rsvp" aria-label={t.rsvp} onClick={()=>setRsvpOpen(true)}><span className="long-label">{t.rsvp}</span><span className="short-label">{t.shortRsvp}</span></button>}
+      {w && !studio && (staticDemo?<a className="mast-rsvp" href="#details">{t.details}</a>:<button className="mast-rsvp" aria-label={t.rsvp} onClick={()=>setRsvpOpen(true)}><span className="long-label">{t.rsvp}</span><span className="short-label">{t.shortRsvp}</span></button>)}
     </div></header>
-    {(offline || initError) && <div className="status-banner" role="status">{offline?t.offlineBanner:t[initError] || t.unavailable} {initError && <button onClick={onRetry}>{t.retry}</button>}</div>}
-    {!w?<main className="state-panel" id="main"><h1>{t.invitation}</h1><p>{loading?t.loading:t[initError] || t.unavailable}</p></main>:studio?<Studio w={w} lang={lang} t={t} mode={inquiryMode}/>:<Wedding {...{w,story,lang,t}} openReply={()=>setRsvpOpen(true)}/>}
+    {!staticDemo && (offline || initError) && <div className="status-banner" role="status">{offline?t.offlineBanner:t[initError] || t.unavailable} {initError && <button onClick={onRetry}>{t.retry}</button>}</div>}
+    {!w?<main className="state-panel" id="main"><h1>{t.invitation}</h1><p>{loading?t.loading:t[initError] || t.unavailable}</p></main>:studio?<Studio w={w} lang={lang} t={t} mode={inquiryMode} staticDemo={staticDemo}/>:<Wedding {...{w,story,lang,t}} openReply={staticDemo?null:()=>setRsvpOpen(true)}/>}
     {rsvpOpen && <Rsvp {...{w,lang,t,authenticated}} onClose={()=>setRsvpOpen(false)}/>}
   </div>;
 }

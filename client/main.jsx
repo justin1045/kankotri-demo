@@ -72,8 +72,8 @@ function Root() {
   }, [route, slug]);
 
   useEffect(() => {
-    void sync();
-  }, [sync]);
+    if (!boot?.staticDemo) void sync();
+  }, [boot, sync]);
 
   return (
     <App
@@ -85,6 +85,7 @@ function Root() {
       loading={loading}
       initError={error}
       authenticated={data.authenticated}
+      staticDemo={boot?.staticDemo === true}
       onRetry={sync}
     />
   );

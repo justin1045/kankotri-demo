@@ -1,11 +1,11 @@
 import express from 'express';
+import {renderPage} from './page.mjs';
 import {rateLimit} from 'express-rate-limit';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {calendar,digest,HttpError,kit,kitData,projection,requireValue,root} from './content.mjs';
 import {Wedding,Household,GuestSession,demoHousehold,newSession,replyView,saveInquiry,saveReply} from './store.mjs';
 
-const escapeHtml = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const alive = () => ({$or:[{expiresAt:null},{expiresAt:{$gt:new Date()}}]});
 const isLoopbackHost = host => host==='localhost' || host==='127.0.0.1' || host==='::1' || host==='[::1]';
 const parseOrigin = value => { try { const u=new URL(value); return (u.protocol==='http:' || u.protocol==='https:') ? u.origin : null; } catch { return null; } };
@@ -116,20 +116,8 @@ export function createApp({origin='http://localhost:4000',corsOrigins=process.en
     const w=projection(req.wedding.content);
     const studio=req.path.startsWith('/studio/');
     requireValue(!studio || (w.slug==='ek-j-dori' && w.mode==='demo'),404,'missing');
-    const url=publicOrigin+(studio?'/studio/':'/w/')+w.slug;
-    const title=studio?'Ek J Dori · Invitation Studio':w.share.title.gu+' · '+w.share.title.en;
-    const description=w.share.message.gu+' '+w.share.message.en;
-    const hero=w.events.find(e=>e.id===w.tradition.muhuratEventId);
-    const v=w.venues.find(v=>v.id===hero?.venueId);
-    const fallback=[w.hosts.gu,hero && new Intl.DateTimeFormat('gu-IN',{dateStyle:'long',timeStyle:'short',timeZone:w.timeZone}).format(new Date(hero.start)),v?.name.gu,v?.city.gu].filter(Boolean).join(' · ');
-    const metadata='<title>'+escapeHtml(title)+'</title><link rel="canonical" href="'+escapeHtml(url)+'"><meta name="description" content="'+escapeHtml(description)+'">'+
-      Object.entries({'og:type':'website','og:title':title,'og:description':description,'og:url':url,'og:image':publicOrigin+w.media.baseUrl+w.media.share,'og:image:width':'1200','og:image:height':'630','og:locale':'gu_IN'}).map(([key,val])=>'<meta property="'+key+'" content="'+escapeHtml(val)+'">').join('')+
-      (!studio?'<link rel="preload" as="image" href="'+escapeHtml(w.media.baseUrl+w.media.poster)+'">':'');
-    const data=JSON.stringify({wedding:w,story,inquiryMode}).replace(/</g,'\\u003c');
-    const html=(await readFile(path.join(dist,'index.html'),'utf8')).replace('<!--meta-->',()=>metadata)
-      .replace('<!--boot-->',()=>'<script id="boot" type="application/json">'+data+'</script>')
-      .replace('<!--fallback-->',()=>'<h1>'+escapeHtml(title)+'</h1><p>'+escapeHtml(fallback)+'</p>');
-    res.type('html').send(html);
+    const template=await readFile(path.join(dist,'app-shell.html'),'utf8');
+    res.type('html').send(renderPage(template,{wedding:w,story,inquiryMode},studio,publicOrigin));
   });
   app.use((req,res)=>res.status(404).json({code:'missing'}));
   app.use((err,req,res,next)=>{

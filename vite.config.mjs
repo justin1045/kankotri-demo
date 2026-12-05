@@ -1,6 +1,7 @@
 import {defineConfig} from 'vite';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
+import {staticDemo} from './scripts/static-demo.mjs';
 export default defineConfig({
   root:'client',
   build:{outDir:'../dist',emptyOutDir:true},
@@ -14,5 +15,5 @@ export default defineConfig({
     for(const family of ['noto-sans-gujarati','noto-serif-gujarati']) {
       this.emitFile({type:'asset',fileName:'licenses/'+family+'.txt',source:await readFile('node_modules/@fontsource-variable/'+family+'/LICENSE','utf8')});
     }
-  }}]
+  }},staticDemo()]
 });

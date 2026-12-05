@@ -2,7 +2,11 @@
 
 A Gujarati-first wedding invitation for the fictional Shah and Patel families of Surat. The invitation, studio case study and JSON API run on one Express origin. React renders the guest experience. MongoDB stores the reviewed wedding, household replies, sessions and studio enquiries.
 
-## Open the demo
+## Share the frontend-only demo
+
+The default `npm run build` produces a standalone `dist/` folder. On Vercel, import this repository from the root with the Vite preset. The guest route is `/w/ek-j-dori` and the studio route is `/studio/ek-j-dori`. Both pages include their public demo data. The film, portraits, captions, fonts and calendar files ship with the site. This edition hides the RSVP and enquiry forms. No database settings are required. If the dashboard has a previous rewrite to Render, remove that rule and publish the routing change.
+
+## Open the database-backed demo
 
 Use Node 22.12 or newer. Run these commands from this folder. Windows PowerShell users can use `npm.cmd` wherever `npm` appears.
 

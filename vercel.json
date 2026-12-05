@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {"source": "/w/ek-j-dori", "destination": "/w/ek-j-dori/index.html"},
+    {"source": "/studio/ek-j-dori", "destination": "/studio/ek-j-dori/index.html"}
+  ]
+}
