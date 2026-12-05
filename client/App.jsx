@@ -1,5 +1,7 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import Film from './Film.jsx';
+import FolioCover from './FolioCover.jsx';
+import Keepsake from './Keepsake.jsx';
 import Rsvp from './Rsvp.jsx';
 import Studio from './Studio.jsx';
 import {clock, format, labels} from './copy.js';
@@ -12,7 +14,7 @@ function Kite({className=''}) {
   </svg>;
 }
 
-function Programme({w,lang,t}) {
+export function Programme({w,lang,t}) {
   const groups=new Map();
   for(const event of w.events) {
     const date=format(w,event.start,lang,{weekday:'long',day:'numeric',month:'long'});
@@ -24,7 +26,7 @@ function Programme({w,lang,t}) {
     <div className="days">{Array.from(groups,([day,events])=><div key={events[0].id} className="day"><h3>{day}</h3><ol>{events.map(e=>{
       const v=w.venues.find(v=>v.id===e.venueId);
       const ceremony=e.id===w.tradition.muhuratEventId;
-      return <li key={e.id} className={ceremony?'ceremony-event':''}>
+      return <li key={e.id} className={ceremony?'ceremony-event event-'+e.id:'event-'+e.id}>
         <div className="event-top"><div><span className="event-time">{clock(w,e.start,lang)} – {clock(w,e.end,lang)}</span><h4>{e.title[lang]}</h4></div>
         {e.calendar && <a className="calendar-link" download={e.id+'.ics'} href={e.calendarFiles?.[lang] ?? '/api/weddings/'+w.slug+'/events/'+e.id+'/calendar.ics?lang='+lang} aria-label={t.calendar+' · '+e.title[lang]} title={t.calendar}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 2.5v5m9-5v5M3.5 10h17M12 12v6m-3-3h6"/></svg></a>}</div>
         <p>{e.guestNote?.[lang]}</p>{v && w.venues.length>1 && <a href="#venue">{v.name[lang]}</a>}
@@ -76,10 +78,105 @@ function Wedding({w,story,t,lang,openReply}) {
 export default function App({initialWedding:w,story,inquiryMode,route,loading,initError,onRetry,authenticated,staticDemo=false}) {
   const [lang,setLang]=useState(()=>{try{return sessionStorage.getItem('ejd-language') || w?.defaultLocale || 'gu';}catch{return 'gu';}});
   const [rsvpOpen,setRsvpOpen]=useState(false),[offline,setOffline]=useState(!navigator.onLine);
+  const studio=route==='studio';
+  const folio=staticDemo && !studio && !!w;
+  const openKey='ejd-folio-open-'+(w?.slug || 'ek-j-dori');
+  const [phase,setPhase]=useState(()=>{
+    if(!folio) return 'open';
+    try {
+      if(window.location.hash && window.location.hash.length>1) {
+        sessionStorage.setItem(openKey,'1');
+        return 'open';
+      }
+      return sessionStorage.getItem(openKey)==='1'?'open':'closed';
+    } catch { return 'closed'; }
+  });
+  const [opening,setOpening]=useState(false);
+  const [focusRing,setFocusRing]=useState('on');
+  const usedKeyboard=useRef(false);
+  const openTimer=useRef(null);
+  const pendingAction=useRef(null);
   const t=labels(lang);
   useEffect(()=>{const change=()=>setOffline(!navigator.onLine);window.addEventListener('online',change);window.addEventListener('offline',change);return ()=>{window.removeEventListener('online',change);window.removeEventListener('offline',change);};},[]);
   useEffect(()=>{document.documentElement.lang=lang;if(w) document.title=route==='studio'?t.studioName+' · '+w.title[lang]:w.share.title[lang];try{sessionStorage.setItem('ejd-language',lang);}catch{}},[lang,w,route]);
-  const studio=route==='studio';
+  useEffect(()=>()=>{if(openTimer.current) clearTimeout(openTimer.current);},[]);
+  useEffect(()=>{
+    const onKey=()=>{usedKeyboard.current=true;setFocusRing('on');};
+    const onPointer=()=>{usedKeyboard.current=false;setFocusRing('off');};
+    window.addEventListener('keydown',onKey,{passive:true,capture:true});
+    window.addEventListener('pointerdown',onPointer,{passive:true,capture:true});
+    return ()=>{window.removeEventListener('keydown',onKey,true);window.removeEventListener('pointerdown',onPointer,true);};
+  },[]);
+  useEffect(()=>{
+    if(!folio) return;
+    if(phase==='open') {
+      const action=pendingAction.current;
+      pendingAction.current=null;
+      if(action==='details') {
+        const el=document.getElementById('details');
+        if(el) { el.scrollIntoView({block:'start'}); el.focus({preventScroll:true}); }
+      } else if(action==='couple') {
+        window.scrollTo(0,0);
+        document.getElementById('couple-names')?.focus({preventScroll:true});
+      } else if(window.location.hash && window.location.hash.length>1) {
+        const target=document.getElementById(window.location.hash.slice(1));
+        target?.scrollIntoView({block:'start'});
+      }
+    } else if(phase==='closed' && pendingAction.current==='replay') {
+      pendingAction.current=null;
+      document.querySelector('.folio-open')?.focus({preventScroll:true});
+    }
+  },[folio,phase]);
+
+  function openInvitation() {
+    if(opening || phase==='open') return;
+    setFocusRing(usedKeyboard.current?'on':'off');
+    try { navigator.vibrate?.(10); } catch {}
+    setOpening(true);
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(openTimer.current) clearTimeout(openTimer.current);
+    openTimer.current=setTimeout(()=>{
+      openTimer.current=null;
+      try { sessionStorage.setItem(openKey,'1'); } catch {}
+      pendingAction.current='couple';
+      setOpening(false);
+      setPhase('open');
+    },reduced?260:1050);
+  }
+  function openDetails() {
+    if(openTimer.current) { clearTimeout(openTimer.current); openTimer.current=null; }
+    setFocusRing(usedKeyboard.current?'on':'off');
+    try { sessionStorage.setItem(openKey,'1'); } catch {}
+    pendingAction.current='details';
+    setOpening(false);
+    setPhase('open');
+  }
+  function replayOpening() {
+    if(openTimer.current) { clearTimeout(openTimer.current); openTimer.current=null; }
+    try { sessionStorage.removeItem(openKey); } catch {}
+    if(window.location.hash) window.history.replaceState(null,'',window.location.pathname+window.location.search);
+    window.scrollTo(0,0);
+    pendingAction.current='replay';
+    setOpening(false);
+    setPhase('closed');
+  }
+
+  if(folio) {
+    const showBody=phase==='open' || opening;
+    return <div className="folio-experience" data-phase={phase} data-opening-sheet={opening?'true':'false'}>
+      {showBody && <div className="folio-sheet-shell" inert={phase!=='open' || undefined}>
+        <a className="skip-link" href="#details">{t.skip}</a>
+        <header className="masthead"><div className="page-width mast-inner"><a className="wordmark" href="#main"><Kite className="brand-kite"/><span>{w.title[lang]}<small>{w.hosts[lang]}</small></span></a>
+          <nav className="desktop-nav"><a href="#story">{t.story}</a><a href="#programme">{t.events}</a><a href="#venue">{t.venue}</a></nav>
+          <div className="language" role="group" aria-label={t.language}>{[['gu','ગુજરાતી'],['en','English']].map(([l,label])=><button key={l} lang={l} aria-pressed={lang===l} onClick={()=>setLang(l)}>{label}</button>)}</div>
+          <a className="mast-rsvp" href="#details">{t.details}</a>
+        </div></header>
+        <Keepsake w={w} story={story} t={t} lang={lang} focusRing={focusRing} onReplay={replayOpening}/>
+      </div>}
+      {phase==='closed' && <FolioCover w={w} lang={lang} t={t} opening={opening} onOpen={openInvitation} onDetails={openDetails} onLanguage={setLang}/>}
+    </div>;
+  }
+
   return <div><a className="skip-link" href={studio?'#main':'#details'}>{t.skip}</a>
     <header className="masthead"><div className="page-width mast-inner"><a className="wordmark" href={studio?'/studio/'+w?.slug:'#main'}><Kite className="brand-kite"/><span>{studio?t.studioName:w?.title[lang] || t.invitation}<small>{studio?w?.title[lang]:w?.hosts[lang]}</small></span></a>
       {w && !studio && <nav className="desktop-nav"><a href="#story">{t.story}</a><a href="#programme">{t.events}</a><a href="#venue">{t.venue}</a></nav>}
