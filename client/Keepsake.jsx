@@ -2,7 +2,7 @@ import React, {useEffect, useId, useState} from 'react';
 import IllustratedProgramme from './IllustratedProgramme.jsx';
 import ScrollThread from './ScrollThread.jsx';
 import Film from './Film.jsx';
-import {clock, format, number} from './copy.js';
+import {clock, format, formatInviteShare, number} from './copy.js';
 import './keepsake.css';
 
 function DoriKnot({className='dori-knot'}) {
@@ -104,37 +104,34 @@ function Portraits({w,lang,t}) {
 function FamilyClosing({w,lang,t,onReplay}) {
   const [shareState,setShareState]=useState('');
   const url=document.querySelector('link[rel="canonical"]')?.href || location.origin+'/w/'+w.slug;
-  const ceremony=w.events.find(event=>event.id===w.tradition.muhuratEventId);
-  const venue=w.venues.find(place=>place.id===ceremony?.venueId);
-  const names=w.couple.map(person=>person.name[lang]).join(' '+t.and+' ');
-  const message=[names,ceremony && format(w,ceremony.start,lang,{day:'numeric',month:'long',year:'numeric'})+' · '+clock(w,ceremony.start,lang),venue && [venue.name[lang],venue.city[lang]].join(', ')].filter(Boolean).join('\n');
+  const sharePkg=formatInviteShare(w,t,lang,{url});
   useEffect(()=>{
     if(shareState!=='copied') return;
     const timer=window.setTimeout(()=>setShareState(''),4500);
     return ()=>window.clearTimeout(timer);
   },[shareState]);
-  async function copyLink() {
-    try {await navigator.clipboard.writeText(url);setShareState('copied');}
+  async function copyInvite() {
+    try {await navigator.clipboard.writeText(sharePkg.text);setShareState('copied');}
     catch {setShareState('manual');}
   }
   async function share() {
     setShareState('');
     if(navigator.share) {
-      try{await navigator.share({title:w.share.title[lang],text:message,url});return;}
+      try{await navigator.share({title:w.share.title[lang],text:sharePkg.noteOnly,url});return;}
       catch(error){if(error.name==='AbortError') return;}
     }
-    await copyLink();
+    await copyInvite();
   }
   return <footer className="keepsake-footer">
     <DoriKnot className="closing-knot"/>
     <p>{w.invitation.closing?.[lang]}</p><span>{w.hosts[lang]}</span>
     <div className="keepsake-links">
-      <a className="share-whatsapp" href={'https://wa.me/?text='+encodeURIComponent(message+'\n'+url)} target="_blank" rel="noopener noreferrer">{t.shareWhatsApp}<span aria-hidden="true">↗</span></a>
-      <button onClick={share}>{navigator.share?t.share:t.copyInviteLink}</button>
+      <a className="share-whatsapp" href={'https://wa.me/?text='+encodeURIComponent(sharePkg.text)} target="_blank" rel="noopener noreferrer">{t.shareWhatsApp}<span aria-hidden="true">↗</span></a>
+      <button onClick={share}>{navigator.share?t.share:t.copyPersonalInvite}</button>
       <button className="replay-opening" onClick={onReplay}>{t.replayOpening}</button>
     </div>
-    <div className="share-toast" role="status">{shareState==='copied'?t.copyDone:''}</div>
-    {shareState==='manual' && <label className="manual-share">{t.copyManual}<input readOnly value={url} onFocus={e=>e.target.select()}/></label>}
+    <div className="share-toast" role="status">{shareState==='copied'?t.copyInviteDone:''}</div>
+    {shareState==='manual' && <label className="manual-share">{t.copyManual}<input readOnly value={sharePkg.text} onFocus={e=>e.target.select()}/></label>}
     <div className="keepsake-colophon"><span>{t.fictional}</span>{w.studioPath && <a href={w.studioPath}>{t.studio}</a>}</div>
   </footer>;
 }

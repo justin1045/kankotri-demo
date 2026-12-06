@@ -238,12 +238,16 @@ async function reducedAndRoutes() {
     assert.equal(await page.locator('.film-transcript[open] li').count(),story.cues.length);
     const guestHtml=await (await page.request.get(origin+route)).text();
     assert.match(guestHtml,/property="og:image" content="[^"]*share-card.jpg"/);
+    assert.match(guestHtml,/property="og:site_name"/);
+    assert.match(guestHtml,/name="twitter:card" content="summary_large_image"/);
+    assert.match(guestHtml,/11:00 AM/);
     assert.match(guestHtml,/rel="canonical" href="[^"]*\/w\/ek-j-dori"/);
     await openUrl(page,'/studio/ek-j-dori');
     await page.locator('.studio-intro').waitFor();
     assert.equal(await page.locator('form').count(),0);
     await page.locator('.guest-builder input').fill('Meera Mehta');
     assert.match(await page.locator('.builder-url').innerText(),/\?to=Meera\+Mehta&with=family/);
+    assert.match(await page.locator('.share-note-preview').innerText(),/Meera Mehta/);
     await page.getByRole('button',{name:'English',exact:true}).click();
     await page.getByRole('link',{name:'Open the demo invitation'}).click();
     await phase(page,'open').waitFor();

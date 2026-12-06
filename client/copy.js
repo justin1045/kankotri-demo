@@ -52,13 +52,30 @@ const more = {
   guestPlaceholder:['જેમ કે, શ્રી પરેશભાઈ શાહ','e.g., Shri Pareshbhai Shah'],
   guestCompanion:['આમંત્રણ સ્વરૂપ','Salutation'],
   companionNone:['માત્ર નામ','Name only'],
-  copyPersonalLink:['વ્યક્તિગત લિંક કૉપી કરો','Copy personal link'],
+  copyPersonalLink:['વ્યક્તિગત લિંક કૉપી કરો','Copy link only'],
+  copyPersonalInvite:['નિમંત્રણ અને લિંક કૉપી કરો','Copy invite & link'],
+  copyInviteDone:['નિમંત્રણ સંદેશ અને લિંક કૉપી થયાં.','Invitation message & link copied.'],
+  sharePreviewHeading:['WhatsApp / સોશિયલ પ્રીવ્યૂ કાર્ડ','WhatsApp & link card preview'],
   sendPersonalWhatsApp:['WhatsApp માં મોકલો','Open in WhatsApp'],
   personalPreview:['ખૂલતા પહેલાં કવર પર:','Sealed cover greeting:'],
 };
 export function labels(lang) {
   return {...Object.fromEntries(Object.entries(base).map(([k,v])=>[k,v[lang]])),
     ...Object.fromEntries(Object.entries({...more,...coverLabels,...keepsakeCopy}).map(([k,v])=>[k,v[lang==='gu'?0:1]]))};
+}
+export function formatInviteShare(w,t,lang,{greeting,url}={}) {
+  const ceremony=w.events.find(event=>event.id===w.tradition?.muhuratEventId);
+  const venue=w.venues.find(place=>place.id===ceremony?.venueId);
+  const names=w.couple.map(person=>person.name[lang]).join(' '+t.and+' ');
+  const invocation=w.tradition?.invocation?.[lang];
+  const header=[invocation?(lang==='gu'?'॥ '+invocation+' ॥':invocation):null,greeting||null].filter(Boolean).join('\n');
+  const when=ceremony?format(w,ceremony.start,lang,{day:'numeric',month:'long',year:'numeric'})+' · '+clock(w,ceremony.start,lang)+' ('+ceremony.title[lang]+')':null;
+  const where=venue?[venue.name[lang],venue.city[lang]].filter(Boolean).join(', '):null;
+  const details=[w.title[lang]+' · '+names,when,where].filter(Boolean).join('\n');
+  const footer=[w.hosts?.[lang],url].filter(Boolean).join('\n');
+  const noteOnly=[header,details,w.hosts?.[lang]].filter(Boolean).join('\n\n');
+  const text=[header,details,footer].filter(Boolean).join('\n\n');
+  return {text,noteOnly,names,when,where};
 }
 export function format(w,value,lang,options) {
   return new Intl.DateTimeFormat(lang==='gu'?'gu-IN-u-nu-gujr':'en-IN',{timeZone:w.timeZone,...options}).format(new Date(value));

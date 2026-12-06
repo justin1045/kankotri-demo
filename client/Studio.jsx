@@ -1,5 +1,5 @@
 import React,{useRef,useState} from 'react';
-import {api,newKey} from './copy.js';
+import {api,formatInviteShare,newKey} from './copy.js';
 
 function GuestLinkBuilder({w,t,lang}) {
   const [guest,setGuest]=useState('');
@@ -11,11 +11,11 @@ function GuestLinkBuilder({w,t,lang}) {
   const inviteUrl=query?base+'?'+query:base;
   const suffix=companion==='family'?t.withFamily:companion==='couple'?t.withCouple:companion==='solo'?t.withSolo:'';
   const greeting=clean?[t.addressedPrefix,clean,suffix].filter(Boolean).join(' '):'';
-  const shareText=[w.couple.map(p=>p.name[lang]).join(' '+t.and+' '),inviteUrl].join('\n');
+  const sharePkg=formatInviteShare(w,t,lang,{greeting,url:inviteUrl});
 
-  async function copyPersonal() {
+  async function copyValue(value,kind) {
     setCopied('');
-    try { await navigator.clipboard.writeText(inviteUrl); setCopied('ok'); }
+    try { await navigator.clipboard.writeText(value); setCopied(kind); }
     catch { setCopied('manual'); }
   }
 
@@ -35,12 +35,25 @@ function GuestLinkBuilder({w,t,lang}) {
     </div>
     {greeting && <p className="builder-preview"><span>{t.personalPreview}</span> <strong>{greeting}</strong></p>}
     <code className="builder-url">{inviteUrl}</code>
-    <div className="builder-actions">
-      <button type="button" className="btn" onClick={copyPersonal}>{t.copyPersonalLink}</button>
-      <a className="btn-secondary" href={'https://wa.me/?text='+encodeURIComponent(shareText)} target="_blank" rel="noopener noreferrer">{t.sendPersonalWhatsApp} ↗</a>
+    <div className="share-card-preview" aria-label={t.sharePreviewHeading}>
+      <p className="share-preview-kicker">{t.sharePreviewHeading}</p>
+      <div className="link-unfurl">
+        <img width="1200" height="630" src={w.media.baseUrl+w.media.share} alt={w.share.title[lang]}/>
+        <div className="link-unfurl-meta">
+          <strong>{w.share.title[lang]}</strong>
+          <span>{[sharePkg.when,sharePkg.where].filter(Boolean).join(' · ')}</span>
+          <small>{typeof window!=='undefined'?window.location.host:'kankotri-demo.vercel.app'}</small>
+        </div>
+      </div>
+      <pre className="share-note-preview">{sharePkg.noteOnly}</pre>
     </div>
-    {copied==='ok' && <p role="status" className="success">{t.copyDone}</p>}
-    {copied==='manual' && <label className="manual-share">{t.copyManual}<input readOnly value={inviteUrl} onFocus={e=>e.target.select()}/></label>}
+    <div className="builder-actions">
+      <a className="btn" href={'https://wa.me/?text='+encodeURIComponent(sharePkg.text)} target="_blank" rel="noopener noreferrer">{t.sendPersonalWhatsApp} ↗</a>
+      <button type="button" className="btn-secondary" onClick={()=>copyValue(sharePkg.text,'invite')}>{t.copyPersonalInvite}</button>
+      <button type="button" className="btn-secondary" onClick={()=>copyValue(inviteUrl,'link')}>{t.copyPersonalLink}</button>
+    </div>
+    {(copied==='link' || copied==='invite') && <p role="status" className="success">{copied==='invite'?t.copyInviteDone:t.copyDone}</p>}
+    {copied==='manual' && <label className="manual-share">{t.copyManual}<input readOnly value={sharePkg.text} onFocus={e=>e.target.select()}/></label>}
   </section>;
 }
 

@@ -364,6 +364,16 @@ dialog.sheet::backdrop {
 .builder-preview span { color:var(--muted-on-paper); }
 .builder-preview strong { color:var(--coral); }
 .builder-url { display:block; padding:.5rem .7rem; border:1px dashed #bfa57b; border-radius:4px; background:#fbf3e2; font-size:.78rem; color:#403628; word-break:break-all; }
+.share-card-preview { display:grid; gap:.55rem; padding:.75rem; border:1px solid #d5c19c; border-radius:6px; background:#fffaf0; }
+.share-preview-kicker { margin:0; font-size:.78rem; font-weight:600; color:var(--coral); letter-spacing:.03em; }
+.link-unfurl { border:1px solid #dfd0b4; border-radius:6px; overflow:hidden; background:#fbf3e3; }
+.link-unfurl img { width:100%; height:auto; display:block; }
+.link-unfurl-meta { display:grid; gap:.15rem; padding:.55rem .7rem; font-size:.82rem; line-height:1.45; }
+.link-unfurl-meta strong { color:var(--ink); font-size:.88rem; }
+.link-unfurl-meta span { color:#4a493e; }
+.link-unfurl-meta small { color:#7a6a53; font-size:.74rem; }
+.share-note-preview { margin:0; padding:.55rem .65rem; border-left:2px solid #bfa16b; background:#f7edd7; white-space:pre-wrap; font:400 .8rem/1.55 var(--gu-body); color:#2b3a36; overflow-wrap:anywhere; }
+html:lang(en) .share-note-preview { font-family:var(--en-body); }
 .builder-actions { display:flex; flex-wrap:wrap; gap:.65rem; }
 
 .studio-poster {
