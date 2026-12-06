@@ -12,7 +12,7 @@ export default defineConfig({
     proxy:{'/api':process.env.API_ORIGIN || 'http://127.0.0.1:4000','/media':process.env.API_ORIGIN || 'http://127.0.0.1:4000'}
   },
   plugins:[{name:'font-licences',async generateBundle(){
-    for(const family of ['noto-sans-gujarati','noto-serif-gujarati']) {
+    for(const family of ['noto-sans-gujarati','noto-serif-gujarati','cormorant-garamond','plus-jakarta-sans']) {
       this.emitFile({type:'asset',fileName:'licenses/'+family+'.txt',source:await readFile('node_modules/@fontsource-variable/'+family+'/LICENSE','utf8')});
     }
   }},staticDemo()]

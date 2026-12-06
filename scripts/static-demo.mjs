@@ -1,6 +1,6 @@
 import path from 'node:path';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
-import {calendar, checkFilm, digest, kit, kitData, projection, validateWedding} from '../server/content.mjs';
+import {calendar, programmeCalendar, checkFilm, digest, kit, kitData, projection, validateWedding} from '../server/content.mjs';
 import {renderPage} from '../server/page.mjs';
 
 export function staticDemo() {
@@ -30,6 +30,12 @@ export function staticDemo() {
           await output(name,calendar(wedding,event,venue,lang));
           event.calendarFiles[lang]='/'+name;
         }
+      }
+      wedding.calendarFiles={};
+      for(const lang of seed.locales) {
+        const name='calendar/'+wedding.slug+'/'+lang+'/all.ics';
+        await output(name,programmeCalendar(wedding,lang));
+        wedding.calendarFiles[lang]='/'+name;
       }
       const template=await readFile(path.join(dir,'index.html'),'utf8');
       await output('app-shell.html',template);

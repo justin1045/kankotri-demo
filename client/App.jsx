@@ -5,6 +5,18 @@ import Keepsake from './Keepsake.jsx';
 import Rsvp from './Rsvp.jsx';
 import Studio from './Studio.jsx';
 import {clock, format, labels} from './copy.js';
+import {usePaperAudio} from './paper-audio.js';
+
+function readGuestInvite() {
+  try {
+    const params=new URLSearchParams(window.location.search);
+    const raw=(params.get('to') || params.get('guest') || '').replace(/[\u0000-\u001F\u007F]/g,'').replace(/\s+/g,' ').trim();
+    if(!raw) return null;
+    const wParam=(params.get('with') || '').toLowerCase();
+    const honorific=['family','couple','solo'].includes(wParam)?wParam:'';
+    return {name:raw.slice(0,42), honorific};
+  } catch { return null; }
+}
 
 function Kite({className=''}) {
   return <svg aria-hidden="true" className={className} viewBox="0 0 52 54" fill="none">
@@ -92,13 +104,17 @@ export default function App({initialWedding:w,story,inquiryMode,route,loading,in
     } catch { return 'closed'; }
   });
   const [opening,setOpening]=useState(false);
+  const [elder,setElder]=useState(()=>{try{return localStorage.getItem('ejd-elder-reading')==='true';}catch{return false;}});
+  const [guestInvite]=useState(readGuestInvite);
   const [focusRing,setFocusRing]=useState('on');
   const usedKeyboard=useRef(false);
   const openTimer=useRef(null);
   const pendingAction=useRef(null);
+  const audio=usePaperAudio();
   const t=labels(lang);
   useEffect(()=>{const change=()=>setOffline(!navigator.onLine);window.addEventListener('online',change);window.addEventListener('offline',change);return ()=>{window.removeEventListener('online',change);window.removeEventListener('offline',change);};},[]);
   useEffect(()=>{document.documentElement.lang=lang;if(w) document.title=route==='studio'?t.studioName+' · '+w.title[lang]:w.share.title[lang];try{sessionStorage.setItem('ejd-language',lang);}catch{}},[lang,w,route]);
+  useEffect(()=>{document.documentElement.dataset.elder=elder?'true':'false';try{localStorage.setItem('ejd-elder-reading',String(elder));}catch{}},[elder]);
   useEffect(()=>()=>{if(openTimer.current) clearTimeout(openTimer.current);},[]);
   useEffect(()=>{
     const onKey=()=>{usedKeyboard.current=true;setFocusRing('on');};
@@ -141,7 +157,7 @@ export default function App({initialWedding:w,story,inquiryMode,route,loading,in
       pendingAction.current='couple';
       setOpening(false);
       setPhase('open');
-    },reduced?260:1050);
+    },reduced?240:1050);
   }
   function openDetails() {
     if(openTimer.current) { clearTimeout(openTimer.current); openTimer.current=null; }
@@ -161,19 +177,26 @@ export default function App({initialWedding:w,story,inquiryMode,route,loading,in
     setPhase('closed');
   }
 
+  const readingControl=<button type="button" className="reading-scale" aria-pressed={elder} aria-label={t.elderReading} onClick={()=>setElder(v=>!v)}>
+    <span>A</span><span className="reading-sep" aria-hidden="true">/</span><span className="reading-plus" aria-hidden="true">A+</span>
+  </button>;
+
   if(folio) {
-    const showBody=phase==='open' || opening;
     return <div className="folio-experience" data-phase={phase} data-opening-sheet={opening?'true':'false'}>
-      {showBody && <div className="folio-sheet-shell" inert={phase!=='open' || undefined}>
+      <div className="folio-sheet-shell" inert={phase!=='open' || undefined}>
         <a className="skip-link" href="#details">{t.skip}</a>
-        <header className="masthead"><div className="page-width mast-inner"><a className="wordmark" href="#main"><Kite className="brand-kite"/><span>{w.title[lang]}<small>{w.hosts[lang]}</small></span></a>
-          <nav className="desktop-nav"><a href="#story">{t.story}</a><a href="#programme">{t.events}</a><a href="#venue">{t.venue}</a></nav>
-          <div className="language" role="group" aria-label={t.language}>{[['gu','ગુજરાતી'],['en','English']].map(([l,label])=><button key={l} lang={l} aria-pressed={lang===l} onClick={()=>setLang(l)}>{label}</button>)}</div>
-          <a className="mast-rsvp" href="#details">{t.details}</a>
+        <header className="whisper-strip"><div className="page-width whisper-inner">
+          <a className="whisper-mark" href="#main"><Kite className="brand-kite"/><span>{w.title[lang]}</span></a>
+          <div className="whisper-controls">
+            <div className="language" role="group" aria-label={t.language}>{[['gu','ગુજરાતી'],['en','English']].map(([l,label])=><button key={l} lang={l} aria-pressed={lang===l} onClick={()=>setLang(l)}>{label}</button>)}</div>
+            {readingControl}
+          </div>
         </div></header>
-        <Keepsake w={w} story={story} t={t} lang={lang} focusRing={focusRing} onReplay={replayOpening}/>
-      </div>}
-      {phase==='closed' && <FolioCover w={w} lang={lang} t={t} opening={opening} onOpen={openInvitation} onDetails={openDetails} onLanguage={setLang}/>}
+        <Keepsake w={w} story={story} t={t} lang={lang} elder={elder} guestInvite={guestInvite} open={phase==='open'} focusRing={focusRing}
+          audioEnabled={audio.enabled} audioAvailable={audio.available} onToggleAudio={audio.toggle} onReplay={replayOpening}/>
+      </div>
+      {phase==='closed' && <FolioCover w={w} lang={lang} t={t} guestInvite={guestInvite} opening={opening} onOpen={openInvitation} onDetails={openDetails} onLanguage={setLang}
+        readingControl={readingControl} audioEnabled={audio.enabled} onToggleAudio={audio.available?audio.toggle:null} onOpeningSound={audio.playOpening}/>}
     </div>;
   }
 

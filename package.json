@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "demo": "node scripts/demo.mjs",
     "build": "vite build",
@@ -19,8 +21,10 @@
     "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.0",
     "@fontsource-variable/noto-sans-gujarati": "^5.2.0",
     "@fontsource-variable/noto-serif-gujarati": "^5.2.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "express": "^5.1.0",
     "express-rate-limit": "^8.0.0",
     "mongoose": "^9.0.0",

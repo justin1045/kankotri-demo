@@ -136,15 +136,21 @@
 .film .film-error { margin: .7rem 0; color: #782e1c; font-size: .94rem; }
 .film-end-actions :is(button, a) { color: #124648; background: transparent; border: 1px solid #918977; }
 
-.film-chapters { display: flex; gap: 4px; margin: .95rem 0 .4rem; }
-.film-chapters > span { display: block; height: 3px; background: #d6c6b2; }
-.film-chapters i { display: block; height: 100%; background: var(--teal, #154f52); }
+.film-chapters { display: flex; gap: 4px; margin: .45rem 0 0; }
+.film-chapter-btn {
+  display: flex; align-items: center; min-height: 36px; min-width: 24px;
+  padding: .7rem 0; margin: 0; border: 0; background: none; cursor: pointer;
+}
+.film-chapter-track { display: block; width: 100%; height: 4px; background: #d6c6b2; overflow: hidden; border-radius: 1px; }
+.film-chapter-btn[aria-current="true"] .film-chapter-track { background: #c9b498; }
+.film-chapter-track i { display: block; height: 100%; background: var(--teal, #154f52); transition: width .15s linear; }
+.film-chapter-btn:hover .film-chapter-track i { background: #883529; }
 .film-caption {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   color: #55564e;
-  font-size: .875rem;
+  font-size: calc(.875rem * var(--elder-scale, 1));
   line-height: 1.65;
 }
 .film-caption [dir="ltr"], .film-cue-time { font-variant-numeric: tabular-nums; }
@@ -158,7 +164,7 @@
   min-height: 48px;
   color: var(--teal, #154f52);
   cursor: pointer;
-  font-size: .9375rem;
+  font-size: calc(.9375rem * var(--elder-scale, 1));
   font-weight: 600;
   list-style: none;
 }
@@ -173,16 +179,26 @@
 .film-transcript[open] summary i { transform: translate(-.3rem, .12rem) rotate(225deg); }
 .film-transcript ol { list-style: none; margin: 0; padding: 0; }
 .film-transcript li {
-  display: grid;
-  grid-template-columns: 2.7rem minmax(0, 1fr);
-  gap: .5rem;
-  padding: .9rem .4rem;
   border-top: 1px solid var(--rule, #ddcfb9);
 }
+.film-cue-btn {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: .5rem;
+  width: 100%;
+  padding: .85rem .45rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.film-cue-btn:hover { background: #f6ead4; }
 .film-transcript li[aria-current] { background: #f1e2c9; box-shadow: inset 3px 0 var(--teal, #154f52); }
-.film-cue-time { font-size: .875rem; color: #635746; }
-.film-transcript li p { margin: 0; line-height: 1.7; font-size: 1rem; }
-.film-transcript li img {
+.film-cue-time { font-size: calc(.875rem * var(--elder-scale, 1)); color: #635746; }
+.film-cue-body { display: block; min-width: 0; }
+.film-cue-text { display: block; line-height: 1.7; font-size: calc(1rem * var(--elder-scale, 1)); }
+.film-cue-body img {
   width: min(100%, 12rem);
   height: auto;
   display: block;

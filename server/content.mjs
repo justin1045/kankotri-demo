@@ -106,11 +106,20 @@ function fold(line) {
   return [...lines,current].join('\r\n');
 }
 export function calendar(w,e,v,lang) {
+  return calendarDocument([calendarEvent(w,e,v,lang)]);
+}
+export function programmeCalendar(w,lang) {
+  return calendarDocument(w.events.filter(e=>e.calendar).map(e=>
+    calendarEvent(w,e,w.venues.find(v=>v.id===e.venueId),lang)));
+}
+function calendarDocument(events) {
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ek J Dori//Wedding//EN','CALSCALE:GREGORIAN',...events.flat(),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
+}
+function calendarEvent(w,e,v,lang) {
   const escape = s => String(s).replaceAll('\\','\\\\').replace(/\r\n?|\n/g,'\\n').replaceAll(';','\\;').replaceAll(',','\\,');
   const stamp = s => new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const fields = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ek J Dori//Wedding//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+  return ['BEGIN:VEVENT',
     'UID:'+w.slug+'.'+e.id+'@ek-j-dori.invitation','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(e.start),'DTEND:'+stamp(e.end),
     'SUMMARY:'+escape(e.title[lang]+' · '+w.couple.map(p=>p.name[lang]).join(' & ')), 'LOCATION:'+escape([v.name[lang],v.address?.[lang],v.city[lang]].filter(Boolean).join(', ')),
-    'DESCRIPTION:'+escape(e.guestNote?.[lang] || ''),'END:VEVENT','END:VCALENDAR'];
-  return fields.map(fold).join('\r\n')+'\r\n';
+    'DESCRIPTION:'+escape(e.guestNote?.[lang] || ''),'END:VEVENT'];
 }

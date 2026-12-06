@@ -5,13 +5,17 @@
   --rule:#d9c9ab; --muted-on-paper:#5b5b50;
   --gu-display:"Noto Serif Gujarati Variable","Nirmala UI",serif;
   --gu-body:"Noto Sans Gujarati Variable","Nirmala UI",sans-serif;
+  --en-display:"Cormorant Garamond Variable",Georgia,serif;
+  --en-body:"Plus Jakarta Sans Variable",system-ui,sans-serif;
   --display:var(--gu-display);
+  --elder-scale:1;
 }
-:root:lang(en) { --display:Georgia,serif; }
+:root:lang(en) { --display:var(--en-display); }
+:root[data-elder="true"] { --elder-scale:1.16; }
 * {box-sizing:border-box}
 html {scroll-padding-top:6.4rem;}
 body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.7 var(--gu-body);-webkit-font-smoothing:antialiased;}
-html:lang(en) body {font-family:system-ui,sans-serif;}
+html:lang(en) body {font-family:var(--en-body);}
 img {max-width:100%;height:auto;display:block;}
 a {color:inherit;text-underline-offset:.26em;text-decoration-thickness:1px;}
 button,input,select {font:inherit;}
@@ -348,6 +352,19 @@ dialog.sheet::backdrop {
   margin: 0;
   color: var(--muted-on-paper);
 }
+
+.studio-side { display:grid; gap:1.5rem; min-width:0; }
+.guest-builder { display:grid; gap:.8rem; }
+.guest-builder h2 { margin:0; font-family:var(--gu-display); font-size:1.4rem; }
+.guest-builder>p { margin:0; font-size:.94rem; color:var(--muted-on-paper); }
+.builder-fields { display:grid; gap:.75rem; }
+.builder-fields label { display:grid; gap:.3rem; font-size:.9rem; font-weight:600; }
+.builder-fields input, .builder-fields select { width:100%; min-height:44px; padding:.45rem .7rem; border:1px solid #c3ae8a; border-radius:4px; background:#fffaf0; color:var(--ink); }
+.builder-preview { margin:0; padding:.5rem .75rem; background:#fffaf0; border-left:2px solid var(--coral); font-size:.92rem; }
+.builder-preview span { color:var(--muted-on-paper); }
+.builder-preview strong { color:var(--coral); }
+.builder-url { display:block; padding:.5rem .7rem; border:1px dashed #bfa57b; border-radius:4px; background:#fbf3e2; font-size:.78rem; color:#403628; word-break:break-all; }
+.builder-actions { display:flex; flex-wrap:wrap; gap:.65rem; }
 
 .studio-poster {
   display: block;

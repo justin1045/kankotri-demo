@@ -56,8 +56,6 @@ async function inspectSpread(view,lang) {
     await pageFits(page);
     await capture(page,prefix+'-closed');
     if(captures) {
-      // The CSS animations use their actual timing/delay. Hold the JS removal timer
-      // independently so the image write never advances beyond the unfolding leaves.
       await page.clock.install();
       await page.clock.pauseAt(new Date(Date.now()+500));
       await page.locator('.folio-open').evaluate(el=>el.click());
@@ -88,22 +86,70 @@ async function inspectSpread(view,lang) {
       assert((await file.text()).includes('DTSTART:'+stamp),'Wrong local ceremony instant');
       assert.equal(await link.getAttribute('download'),event.id+'.ics');
     }
+    const allHref=await page.locator('#programme .all-calendar').getAttribute('href');
+    const allFile=await page.request.get(origin+allHref);
+    assert.equal(allFile.status(),200);
+    const allText=await allFile.text();
+    assert.equal((allText.match(/BEGIN:VEVENT/g) || []).length,5,'Combined calendar must include all 5 events');
     if(captures) {
       await page.locator('#programme').screenshot({path:path.join(folder,prefix+'-programme.png')});
+      await page.locator('.family-album .film-frame').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(340);
       await page.locator('.family-album').screenshot({path:path.join(folder,prefix+'-album.png')});
       await page.locator('#venue').screenshot({path:path.join(folder,prefix+'-venue.png')});
     }
     assert.equal(movies.length,0,'Movie requested before explicit Play');
-    console.log('Passed '+prefix+' cover, reveal, arrival focus, viewport fit and five calendars');
+    console.log('Passed '+prefix+' cover, reveal, arrival focus, viewport fit and 6 calendars');
   } finally {await ctx.close();}
 }
 
 async function interactionChecks() {
-  const {ctx,page,movies}=await context({viewport:{width:360,height:800}});
+  const {ctx,page,movies}=await context({viewport:{width:360,height:740}});
   try {
     await openUrl(page,'/');
     await phase(page,'closed').waitFor();
     await pageFits(page);
+    // Cancelled drag below 48px threshold returns seal to rest cleanly
+    const sealBox=await page.locator('.folio-seal-control').boundingBox();
+    assert(sealBox && sealBox.width>=44 && sealBox.height>=44,'Seal control undersized');
+    const sx=sealBox.x+sealBox.width/2, sy=sealBox.y+sealBox.height/2;
+    await page.mouse.move(sx,sy);await page.mouse.down();
+    await page.mouse.move(sx+20,sy,{steps:4});await page.mouse.up();
+    await phase(page,'closed').waitFor();
+    // Completed drag >= 48px unties and opens invitation
+    await page.mouse.move(sx,sy);await page.mouse.down();
+    await page.mouse.move(sx+64,sy,{steps:6});await page.mouse.up();
+    await phase(page,'open').waitFor();
+    // Audio default silent, bottom dock controls >= 44px
+    const dockSound=page.locator('.bottom-dock .dock-sound');
+    assert.equal(await dockSound.getAttribute('aria-pressed'),'false');
+    await dockSound.click();
+    assert.equal(await dockSound.getAttribute('aria-pressed'),'true');
+    await dockSound.click();
+    assert.equal(await dockSound.getAttribute('aria-pressed'),'false');
+    for(const item of await page.locator('.bottom-dock .dock-item').all()) {
+      const b=await item.boundingBox();
+      assert(b && b.width>=44 && b.height>=44,'Dock target undersized');
+    }
+    // Countdown uses Gujarati numerals
+    assert.match(await page.locator('.muhurat-countdown').innerText(),/[૦-૯]/);
+    await page.setViewportSize({width:320,height:568});
+    await pageFits(page);
+    await capture(page,'mobile-320-opened');
+    // Toggle Elder reading mode (A+) and verify across responsive widths
+    await page.locator('.whisper-strip .reading-scale').click();
+    assert.equal(await page.locator('html').getAttribute('data-elder'),'true');
+    for(const [width,height] of [[320,568],[360,740],[375,812],[390,844],[430,932],[768,1024],[1280,800],[844,390]]) {
+      await page.setViewportSize({width,height});
+      await pageFits(page);
+    }
+    await page.setViewportSize({width:390,height:844});
+    await capture(page,'mobile-gu-elder');
+    await page.setViewportSize({width:360,height:740});
+    // Replay and verify keyboard Tab/Enter opening + reload persistence
+    await replay(page).click();await phase(page,'closed').waitFor();
+    await pageFits(page);
+    await page.evaluate(()=>document.activeElement?.blur());
     for(let i=0;i<15 && !await page.locator('.folio-open').evaluate(el=>el===document.activeElement);i++) await page.keyboard.press('Tab');
     assert(await page.locator('.folio-open').evaluate(el=>el===document.activeElement && el.matches(':focus-visible')),'Keyboard cannot reach primary opening control');
     await page.keyboard.press('Enter');await phase(page,'open').waitFor();
@@ -111,7 +157,17 @@ async function interactionChecks() {
     await page.getByRole('button',{name:'English',exact:true}).click();
     await page.reload();await phase(page,'open').waitFor();
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    assert.equal(await page.locator('html').getAttribute('data-elder'),'true');
+    await page.locator('.whisper-strip .reading-scale').click();
+    assert.equal(await page.locator('html').getAttribute('data-elder'),'false');
     await replay(page).click();await phase(page,'closed').waitFor();
+    // Print check from sealed state (must expose full invitation content)
+    await page.emulateMedia({media:'print'});
+    assert.equal(await page.locator('.folio-overlay').evaluate(el=>getComputedStyle(el).display),'none');
+    assert.notEqual(await page.locator('#couple-names').evaluate(el=>getComputedStyle(el).display),'none');
+    assert.notEqual(await page.locator('#programme').evaluate(el=>getComputedStyle(el).display),'none');
+    if(captures) await page.pdf({path:path.join(folder,'print-edition.pdf'),format:'A4',printBackground:false});
+    await page.emulateMedia({media:'screen'});
     await page.locator('.folio-details').click();await phase(page,'open').waitFor();
     await page.waitForFunction(()=>document.activeElement.id==='details');
     const band=page.locator('#details');
@@ -119,25 +175,50 @@ async function interactionChecks() {
     assert.match(await band.innerText(),/Aangan Wadi/i);
     const box=await band.boundingBox();
     assert(box && box.y>=-2 && box.y<150,'Details did not land near top of screen');
-    assert.equal(movies.length,0);
-    await page.locator('.film-play').click();
-    await page.waitForFunction(()=>document.querySelector('video')?.currentTime>.4);
-    const media=await page.locator('video').evaluate(v=>{v.pause();v.currentTime=10;return {controls:v.controls,inline:v.playsInline,ratio:v.videoWidth/v.videoHeight,tracks:[...v.textTracks].filter(t=>t.kind==='captions').map(t=>[t.language,t.mode])};});
-    assert(media.controls && media.inline);assert.equal(media.ratio,9/16);
-    assert.deepEqual(media.tracks.map(t=>t[0]).sort(),['en','gu']);
-    assert(media.tracks.every(t=>t[1]!=='showing'));
-    await page.locator('video').evaluate(v=>{v.textTracks.getTrackById('en');for(const t of v.textTracks){if(t.language==='en' && t.kind==='captions') t.mode='showing';}});
-    await page.waitForFunction(()=>[...document.querySelector('video').textTracks].some(t=>t.mode==='showing' && t.cues?.length));
+    assert.equal(movies.length,0,'MP4 requested before explicit Play/Cue interaction');
+    // Interactive transcript cue 3 + interactive chapter jump
     await page.locator('.film-transcript summary').click();
     await page.locator('.film-transcript[open] li').first().waitFor();
     assert.equal(await page.locator('.film-transcript[open] li').count(),story.cues.length);
+    await page.locator('.film-cue-btn').nth(2).click();
+    await page.waitForFunction(()=>document.querySelector('video')?.currentTime>=7.5);
+    const media=await page.locator('video').evaluate(v=>{v.pause();return {controls:v.controls,inline:v.playsInline,ratio:v.videoWidth/v.videoHeight,t:v.currentTime,tracks:[...v.textTracks].filter(t=>t.kind==='captions').map(t=>[t.language,t.mode])};});
+    assert(media.controls && media.inline);assert.equal(media.ratio,9/16);
+    assert(media.t>=7.5 && media.t<=12.5,'Cue 3 seek landed at '+media.t);
+    assert.deepEqual(media.tracks.map(t=>t[0]).sort(),['en','gu']);
+    assert(media.tracks.every(t=>t[1]!=='showing'));
+    await page.locator('.film-chapter-btn').nth(3).click();
+    await page.waitForFunction(()=>document.querySelector('video')?.currentTime>=20);
+    await page.evaluate(()=>{const v=document.querySelector('video');v.pause();v.currentTime=10;});
+    await page.locator('video').evaluate(v=>{for(const t of v.textTracks){if(t.language==='en' && t.kind==='captions') t.mode='showing';}});
+    await page.waitForFunction(()=>[...document.querySelector('video').textTracks].some(t=>t.mode==='showing' && t.cues?.length));
     await page.getByRole('button',{name:'ગુજરાતી',exact:true}).click();
     assert(await page.locator('video').evaluate(v=>v.paused && Math.abs(v.currentTime-10)<.3));
     assert.match(await page.locator('.film-transcript').innerText(),/મીરા/);
+    // WhatsApp share URL check
+    const waHref=await page.locator('.share-whatsapp').getAttribute('href');
+    assert.match(waHref,/^https:\/\/wa\.me\/\?text=/);
+    assert.match(decodeURIComponent(waHref),/11:00|૧૧:૦૦/);
+    // Personalized guest link (?to=...&with=family) fits within 360x740 without crowding closed card
+    await page.evaluate(()=>sessionStorage.clear());
+    await openUrl(page,route+'?to='+encodeURIComponent('પરેશભાઈ શાહ')+'&with=family');
+    await phase(page,'closed').waitFor();
+    assert.match(await page.locator('.folio-addressed').innerText(),/પરેશભાઈ શાહ.*સહ પરિવાર/);
+    const coverBounds=await page.locator('.folio-stage').evaluate(el=>({scroll:el.scrollHeight,client:el.clientHeight}));
+    assert(coverBounds.scroll<=coverBounds.client+2,'Addressed closed cover overflowed 360x740');
+    await capture(page,'mobile-gu-addressed');
+    await page.locator('.folio-open').click();await phase(page,'open').waitFor();
+    assert.match(await page.locator('.keepsake-guestline').innerText(),/પરેશભાઈ શાહ/);
+    // Bottom dock automatically yields when film CTA sits in lower thumb zone on mobile
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('#story .film-actions').scrollIntoViewIfNeeded();
+    await page.evaluate(()=>{const r=document.querySelector('#story .film-actions').getBoundingClientRect();window.scrollBy(0,r.bottom-(window.innerHeight-55));});
+    await page.waitForFunction(()=>document.querySelector('.bottom-dock')?.getAttribute('data-dock-yield')==='true');
+    // Calendar download
     const [download]=await Promise.all([page.waitForEvent('download'),page.locator('.ceremony-event .calendar-link').click()]);
     assert.equal(download.suggestedFilename(),'hasta-melap.ics');
     assert.match(await readFile(await download.path(),'utf8'),/DTEND:20270220T064500Z/);
-    console.log('Passed 360px keyboard, persistence, replay, date shortcut, actual film, captions, transcript, language continuity and calendar download');
+    console.log('Passed 320-1280px responsive matrix, drag-to-untie, elder A+, audio toggle, print mode, cue/chapter seek, captions and calendar download');
   } finally {await ctx.close();}
 }
 
@@ -161,6 +242,8 @@ async function reducedAndRoutes() {
     await openUrl(page,'/studio/ek-j-dori');
     await page.locator('.studio-intro').waitFor();
     assert.equal(await page.locator('form').count(),0);
+    await page.locator('.guest-builder input').fill('Meera Mehta');
+    assert.match(await page.locator('.builder-url').innerText(),/\?to=Meera\+Mehta&with=family/);
     await page.getByRole('button',{name:'English',exact:true}).click();
     await page.getByRole('link',{name:'Open the demo invitation'}).click();
     await phase(page,'open').waitFor();
@@ -169,7 +252,7 @@ async function reducedAndRoutes() {
       const res=await page.request.get(origin+'/media/ek-j-dori/'+asset.file);
       assert.equal(res.status(),200);assert.equal(digest(await res.body()),asset.sha256,asset.file);
     }
-    console.log('Passed reduced-motion Space activation, hash entry, OG markup, studio navigation and all nine media digests');
+    console.log('Passed reduced-motion Space activation, hash entry, OG markup, studio navigation and all '+assets.files.length+' media digests');
   } finally {await ctx.close();}
 }
 

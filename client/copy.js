@@ -1,4 +1,6 @@
 import base from '../Ek-J-Dori-MERN-Kit/kankotri-kit/data/ui.json';
+import {coverLabels} from './cover-copy.js';
+import keepsakeCopy from './keepsake-copy.js';
 
 const more = {
   shortRsvp:['હાજરી','RSVP'],
@@ -37,10 +39,26 @@ const more = {
   consentLive:['મારી કંકોત્રી અંગે સ્ટુડિયો મારો સંપર્ક કરી શકે છે.','I agree to be contacted by the studio about my invitation.'],
   sendInquiry:['વિનંતી મોકલો','Send enquiry'], recorded:['નમૂનાની વિનંતી નોંધાઈ છે.','Demo enquiry recorded.'], realRecorded:['તમારી વિનંતી નોંધાઈ છે.','Your enquiry has been recorded.'],
   contact:['માન્ય સંપર્ક આપો.','Enter a valid contact.'], offlineBanner:['ઇન્ટરનેટ જોડાણ નથી. ફરી જોડાશો પછી જવાબ મોકલી શકશો.','You are offline. Reconnect to send your reply.'],
+  elderReading:['અક્ષરનું કદ વધારો અથવા સામાન્ય કરો','Toggle large reading text'],
+  navLandmark:['વિભાગો','Invitation sections'],
+  navMuhurat:['મુહૂર્ત','Muhurat'],
+  navProgramme:['પ્રસંગો','Events'],
+  navFilm:['ફિલ્મ','Film'],
+  navVenue:['સ્થળ','Venue'],
+  navSound:['ધ્વનિ','Sound'],
+  personalizeTitle:['મહેમાન માટે વ્યક્તિગત લિંક બનાવો','Create a Personal Guest Link'],
+  personalizeHelp:['WhatsApp પર મોકલવા અહીં મહેમાનનું નામ લખો; કંકોત્રીના કવર પર તેમનું નામ સસ્નેહ લખાઈને દેખાશે.','Type a guest or family name below to address the sealed digital envelope in their WhatsApp link.'],
+  guestNameLabel:['મહેમાન કે પરિવારનું નામ','Guest or family name'],
+  guestPlaceholder:['જેમ કે, શ્રી પરેશભાઈ શાહ','e.g., Shri Pareshbhai Shah'],
+  guestCompanion:['આમંત્રણ સ્વરૂપ','Salutation'],
+  companionNone:['માત્ર નામ','Name only'],
+  copyPersonalLink:['વ્યક્તિગત લિંક કૉપી કરો','Copy personal link'],
+  sendPersonalWhatsApp:['WhatsApp માં મોકલો','Open in WhatsApp'],
+  personalPreview:['ખૂલતા પહેલાં કવર પર:','Sealed cover greeting:'],
 };
 export function labels(lang) {
   return {...Object.fromEntries(Object.entries(base).map(([k,v])=>[k,v[lang]])),
-    ...Object.fromEntries(Object.entries(more).map(([k,v])=>[k,v[lang==='gu'?0:1]]))};
+    ...Object.fromEntries(Object.entries({...more,...coverLabels,...keepsakeCopy}).map(([k,v])=>[k,v[lang==='gu'?0:1]]))};
 }
 export function format(w,value,lang,options) {
   return new Intl.DateTimeFormat(lang==='gu'?'gu-IN-u-nu-gujr':'en-IN',{timeZone:w.timeZone,...options}).format(new Date(value));

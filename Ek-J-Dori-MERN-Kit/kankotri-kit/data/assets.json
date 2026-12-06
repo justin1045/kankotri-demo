@@ -43,8 +43,8 @@
     },
     {
       "file": "rooftop-poster.webp",
-      "bytes": 98782,
-      "sha256": "0bed2b8ff3db22b0f4ef6b82c4dd4903228842e34a15c22973ee7b21a63c2714",
+      "bytes": 77382,
+      "sha256": "aca24516fa3021ba4f803cef18396328e3f1f4c146175c6279c1a13423b06283",
       "role": "Clean first-paint poster",
       "description": "Two kites above neighbouring rooftops at sunset.",
       "dimensions": [
@@ -54,8 +54,8 @@
     },
     {
       "file": "share-card.jpg",
-      "bytes": 102378,
-      "sha256": "2b44feb486455d7e7f3a3e507592eec4dd04c0d758aa8967ee4b72be5035f23a",
+      "bytes": 145576,
+      "sha256": "80e7176809607a29163e8690509f67a28483aac5b12ed40cb64c9cd362201b32",
       "role": "Public social preview",
       "description": "Meera and Aarav, 20 February 2027, Surat.",
       "dimensions": [
@@ -83,6 +83,116 @@
       "sha256": "991cc9e6070f44247232312b66180df5091e58bcbc23875b659e80e0d44276f2",
       "role": "H.264 / AAC, 720 x 1280, 24 fps, 31.00 s",
       "description": "Approved demo source from the portrait cut; use only one copy in the build."
+    },
+    {
+      "file": "cotton-paper-macro.webp",
+      "bytes": 4256,
+      "sha256": "41c75b181983b9e87a83b6c0baae4b8922c953695a528ac66d1da2e430b2a4cb",
+      "role": "Invitation stationery artwork",
+      "description": "Cotton paper macro",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "hero-kites-spread.webp",
+      "bytes": 108400,
+      "sha256": "4a4d83639848b295cc84b055cfe7848946de6d892f7e89d216e565923d7641ed",
+      "role": "Invitation stationery artwork",
+      "description": "Hero kites spread",
+      "dimensions": [
+        800,
+        1000
+      ]
+    },
+    {
+      "file": "inner-lining-patola.webp",
+      "bytes": 131518,
+      "sha256": "efc70f7e4c92de26b1b5bc731e65973f78be1c43d7b71cda409ad5d5b6349fee",
+      "role": "Invitation stationery artwork",
+      "description": "Inner lining patola",
+      "dimensions": [
+        800,
+        1200
+      ]
+    },
+    {
+      "file": "vignette-bhojan.webp",
+      "bytes": 14350,
+      "sha256": "1993ca684b3c35919cd94e3a91f359801cc4f0fc289afe0c015081e92dbd62b5",
+      "role": "Invitation stationery artwork",
+      "description": "Vignette bhojan",
+      "dimensions": [
+        400,
+        400
+      ]
+    },
+    {
+      "file": "vignette-hastmelap.webp",
+      "bytes": 13204,
+      "sha256": "8d7a1b8104a49878d22efa453e1450461eba4e8c20adbdac354ad64dd2ebaa43",
+      "role": "Invitation stationery artwork",
+      "description": "Vignette hastmelap",
+      "dimensions": [
+        400,
+        400
+      ]
+    },
+    {
+      "file": "vignette-jaan.webp",
+      "bytes": 12236,
+      "sha256": "b5d1c803149105cf71592497d15c8e5727a50488925c583d2a72d2f245cb5850",
+      "role": "Invitation stationery artwork",
+      "description": "Vignette jaan",
+      "dimensions": [
+        400,
+        400
+      ]
+    },
+    {
+      "file": "vignette-mehendi.webp",
+      "bytes": 21754,
+      "sha256": "a1703545484690ce56888fbc692ae34db12628f5614876bd1c810cc72fd7bad5",
+      "role": "Invitation stationery artwork",
+      "description": "Vignette mehendi",
+      "dimensions": [
+        400,
+        400
+      ]
+    },
+    {
+      "file": "vignette-sangeet.webp",
+      "bytes": 16552,
+      "sha256": "9311cb6a17db2db0e456cce12ab15255a121bc5d14ea19bf11551bf397020808",
+      "role": "Invitation stationery artwork",
+      "description": "Vignette sangeet",
+      "dimensions": [
+        400,
+        400
+      ]
+    },
+    {
+      "file": "toran-marigold-garland.webp",
+      "role": "Invitation stationery artwork",
+      "description": "Hand-painted marigold, mogra, and Ashoka doorway toran along a silk dori.",
+      "dimensions": [
+        1200,
+        280
+      ],
+      "bytes": 48266,
+      "sha256": "4c0696c7d45245b2c1c327901e0d34c0116689804fe3cebeb3a3a7c2c38291fe"
+    },
+    {
+      "file": "venue-jharokha-etching.webp",
+      "role": "Invitation stationery artwork",
+      "description": "Copperplate sepia etching of a Gujarati carved haveli courtyard arch.",
+      "dimensions": [
+        900,
+        1100
+      ],
+      "bytes": 111886,
+      "sha256": "1ac6b3e5185951ba722f7819a06a916012e779b074d67c387ddb0b79076d5f2a"
     }
   ]
 }
